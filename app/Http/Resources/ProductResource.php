@@ -16,7 +16,9 @@ class ProductResource extends JsonResource
             'description' => $this->description,
             'price' => (float) $this->price,
             'image' => $this->image,
-            'image_url' => $this->image ? url('storage/' . $this->image) : null,
+            'image_url' => $this->image_url,
+            'gallery' => $this->gallery,
+            'gallery_urls' => $this->gallery_urls,
             'status' => $this->status,
             'category' => $this->whenLoaded('category', fn () => new CategoryResource($this->category)),
         ];

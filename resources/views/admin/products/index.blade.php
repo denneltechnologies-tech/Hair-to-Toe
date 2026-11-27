@@ -19,16 +19,24 @@
         @else
         <div class="table-wrap">
         <table>
-            <thead><tr><th>Photo</th><th>Outfit Name</th><th>Collection</th><th>Sizes</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Photo / Angles</th><th>Outfit Name</th><th>Collection</th><th>Sizes</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
                 @foreach($products as $product)
                 <tr>
                     <td>
-                        @if($product->image_url)
-                            <img class="img-thumb" src="{{ $product->image_url }}" alt="{{ $product->name }}">
-                        @else
-                            <span class="muted" style="font-size:20px;">👗</span>
-                        @endif
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            @if($product->image_url)
+                                <img class="img-thumb" src="{{ $product->image_url }}" alt="{{ $product->name }}" style="width:48px; height:60px; object-fit:cover; border-radius:4px;">
+                            @else
+                                <span class="muted" style="font-size:24px;">👗</span>
+                            @endif
+
+                            @if(!empty($product->gallery) && count($product->gallery) > 1)
+                                <span class="badge" style="background:#f1e6d4; color:#85581a; font-size:11px; padding:3px 6px; border-radius:4px; font-weight:600;" title="Customer can view Model, Studio, and Real photos">
+                                    {{ count($product->gallery) }} views
+                                </span>
+                            @endif
+                        </div>
                     </td>
                     <td>
                         <strong>{{ $product->name }}</strong>

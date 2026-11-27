@@ -40,6 +40,13 @@ export interface Category {
   status: string;
 }
 
+export interface GalleryItem {
+  key: string;
+  label: string;
+  url: string;
+  path: string;
+}
+
 export interface Product {
   id: number;
   category_id: number | null;
@@ -48,6 +55,8 @@ export interface Product {
   price: number;
   image: string | null;
   image_url: string | null;
+  gallery?: Record<string, string> | null;
+  gallery_urls?: GalleryItem[] | null;
   status: string;
   category?: Category | null;
 }

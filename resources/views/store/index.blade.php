@@ -1264,11 +1264,17 @@
                                 <div class="product-tag-featured">✨ Featured</div>
                             @endif
 
+                            @if(!empty($product->gallery) && count($product->gallery) > 1)
+                                <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(25, 22, 20, 0.78); backdrop-filter: blur(4px); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; pointer-events: none; z-index: 1;">
+                                    {{ count($product->gallery) }} Views
+                                </div>
+                            @endif
+
                             <div class="product-quick-actions">
-                                <button type="button" class="btn-quick-view" onclick="openQuickView({{ $product->id }})">
+                                <a href="{{ route('store.product', $product) }}" class="btn-quick-view" style="text-decoration: none;">
                                     <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
-                                    <span>Quick View</span>
-                                </button>
+                                    <span>View Item</span>
+                                </a>
                                 <button type="button" onclick="openWhatsAppStylist({ id: {{ $product->id }}, name: {{ json_encode($product->name) }}, price: {{ (float)$product->price }}, size: '{{ $product->sizes_list[0] ?? "UK 14" }}' })" class="btn-quick-whatsapp" title="Inquire on WhatsApp" style="border: none; cursor: pointer;">
                                     <i data-lucide="message-circle" style="width: 18px; height: 18px;"></i>
                                 </button>

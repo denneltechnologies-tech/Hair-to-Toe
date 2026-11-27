@@ -14,12 +14,13 @@ class Product extends Model
     public const STATUS_ACTIVE = 'active';
     public const STATUS_INACTIVE = 'inactive';
 
-    protected $fillable = ['category_id', 'name', 'description', 'price', 'image', 'sizes', 'is_featured', 'status'];
+    protected $fillable = ['category_id', 'name', 'description', 'price', 'image', 'gallery', 'sizes', 'is_featured', 'status'];
 
     protected $casts = [
         'price' => 'decimal:2',
         'category_id' => 'integer',
         'is_featured' => 'boolean',
+        'gallery' => 'array',
     ];
 
     public function category(): BelongsTo
@@ -38,6 +39,72 @@ class Product extends Model
         }
 
         return Storage::disk($this->imageDisk())->url($this->image);
+    }
+
+    /**
+     * Get array of all gallery images with labels and URLs.
+     */
+    public function getGalleryUrlsAttribute(): array
+    {
+        $urls = [];
+
+        if (!empty($this->gallery) && is_array($this->gallery)) {
+            $labelMap = [
+                'model' => 'On Model',
+                'white_bg' => 'Studio View',
+                'original' => 'Real Photo',
+            ];
+
+            foreach ($this->gallery as $key => $item) {
+                $path = is_array($item) ? ($item['path'] ?? null) : $item;
+                if (!$path) continue;
+
+                $url = (str_starts_with($path, 'http://') || str_starts_with($path, 'https://'))
+                    ? $path
+                    : Storage::disk($this->imageDisk())->url($path);
+
+                $label = is_string($key) && isset($labelMap[$key])
+                    ? $labelMap[$key]
+                    : (is_string($key) ? ucfirst(str_replace('_', ' ', $key)) : 'View ' . ($key + 1));
+
+                $urls[] = [
+                    'key' => is_string($key) ? $key : "image_{$key}",
+                    'label' => $label,
+                    'url' => $url,
+                    'path' => $path,
+                ];
+            }
+        }
+
+        // If no gallery images found, fallback to primary image
+        if (empty($urls) && $this->image_url) {
+            $urls[] = [
+                'key' => 'model',
+                'label' => 'Primary View',
+                'url' => $this->image_url,
+                'path' => $this->image,
+            ];
+        }
+
+        return $urls;
+    }
+
+    public function getGalleryItem(string $key): ?string
+    {
+        if (empty($this->gallery) || !is_array($this->gallery)) {
+            return null;
+        }
+
+        $path = $this->gallery[$key] ?? null;
+        if (!$path) {
+            return null;
+        }
+
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return Storage::disk($this->imageDisk())->url($path);
     }
 
     public function getSizesListAttribute(): array

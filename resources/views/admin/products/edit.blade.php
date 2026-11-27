@@ -2,7 +2,7 @@
 
 @section('title', 'Edit Clothing Item')
 @section('content')
-    <div class="card" style="max-width:680px;">
+    <div class="card" style="max-width:720px;">
         <div class="page-head">
             <h3 class="page-title">Edit Outfit: {{ $product->name }}</h3>
             <div style="display:flex; gap:8px;">
@@ -67,15 +67,61 @@
                 </label>
             </div>
 
-            <div class="form-group">
-                <label>Current Photo</label>
-                @if($product->image_url)
-                    <div style="margin-bottom:8px;">
-                        <img class="img-thumb" style="width:100px; height:120px; border-radius:8px;" src="{{ $product->image_url }}" alt="{{ $product->name }}">
-                    </div>
-                @endif
-                <input type="file" name="image" accept="image/*">
-                <div class="hint">Leave blank to keep the current photo.</div>
+            <!-- Multi-Image Perspectives -->
+            <div style="background: #fdfbf7; border: 1px solid #ebdccb; border-radius: 8px; padding: 18px; margin: 24px 0;">
+                <h4 style="margin: 0 0 12px 0; font-size: 15px; color: #222;">Product Photos & Multi-Angle Views</h4>
+                <p style="font-size: 12px; color: #666; margin-bottom: 16px;">
+                    Update any of the 3 perspectives below. Customers can toggle between these on both the website and mobile app.
+                </p>
+
+                @php
+                    $modelImg = $product->getGalleryItem('model') ?: $product->image_url;
+                    $whiteBgImg = $product->getGalleryItem('white_bg');
+                    $origImg = $product->getGalleryItem('original');
+                @endphp
+
+                <!-- 1. Model / Character View -->
+                <div class="form-group" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #ebdccb;">
+                    <label style="font-weight: 600;">👗 1. Model / Character View (Primary Cover Photo)</label>
+                    @if($modelImg)
+                        <div style="display: flex; align-items: center; gap: 12px; margin: 8px 0;">
+                            <img class="img-thumb" style="width:80px; height:100px; object-fit:cover; border-radius:6px; border:1px solid #ddd;" src="{{ $modelImg }}" alt="Model View">
+                            <span style="font-size: 12px; color: #28a745; font-weight: 600;">✓ Active Model Photo</span>
+                        </div>
+                    @endif
+                    <input type="file" name="image" accept="image/*">
+                    <div class="hint">Upload a new photo to replace the model image (leave blank to keep current).</div>
+                </div>
+
+                <!-- 2. Studio View (White Background) -->
+                <div class="form-group" style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #ebdccb;">
+                    <label style="font-weight: 600;">⚪ 2. Studio View (Pure White Background)</label>
+                    @if($whiteBgImg)
+                        <div style="display: flex; align-items: center; gap: 12px; margin: 8px 0;">
+                            <img class="img-thumb" style="width:80px; height:100px; object-fit:contain; background:#fff; border-radius:6px; border:1px solid #ddd;" src="{{ $whiteBgImg }}" alt="Studio View">
+                            <span style="font-size: 12px; color: #28a745; font-weight: 600;">✓ Active Studio Photo</span>
+                        </div>
+                    @else
+                        <div style="font-size: 12px; color: #888; margin: 4px 0;">No studio white-background photo uploaded yet.</div>
+                    @endif
+                    <input type="file" name="image_white_bg" accept="image/*">
+                    <div class="hint">Upload a new studio white-background cutout photo (leave blank to keep current).</div>
+                </div>
+
+                <!-- 3. Real Shop Photo (Without White Background) -->
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label style="font-weight: 600;">📸 3. Real Shop Photo (Natural Ambient Light / Fabric)</label>
+                    @if($origImg)
+                        <div style="display: flex; align-items: center; gap: 12px; margin: 8px 0;">
+                            <img class="img-thumb" style="width:80px; height:100px; object-fit:cover; border-radius:6px; border:1px solid #ddd;" src="{{ $origImg }}" alt="Real Shop Photo">
+                            <span style="font-size: 12px; color: #28a745; font-weight: 600;">✓ Active Real Shop Photo</span>
+                        </div>
+                    @else
+                        <div style="font-size: 12px; color: #888; margin: 4px 0;">No raw shop photo uploaded yet.</div>
+                    @endif
+                    <input type="file" name="image_original" accept="image/*">
+                    <div class="hint">Upload a real-life shop or mannequin photo showing true texture (leave blank to keep current).</div>
+                </div>
             </div>
 
             <div style="margin-top: 24px;">

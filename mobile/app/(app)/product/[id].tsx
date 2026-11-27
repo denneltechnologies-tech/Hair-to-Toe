@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../../components/Button';
 import { Screen } from '../../../components/Screen';
@@ -12,7 +12,7 @@ import { addToCart } from '../../../services/cart';
 import { fetchProduct } from '../../../services/products';
 import { useAuthStore } from '../../../stores/authStore';
 import { useCartStore } from '../../../stores/cartStore';
-import type { Product } from '../../../types';
+import type { GalleryItem, Product } from '../../../types';
 
 export default function ProductDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -25,14 +25,16 @@ export default function ProductDetailScreen() {
   const [error, setError] = useState<string | null>(null);
   const [addError, setAddError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const load = useCallback(async () => {
     try {
       const res = await fetchProduct(productId);
       setProduct(res);
       setError(null);
+      setSelectedImageIndex(0);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Failed to load menu item.');
+      setError(err instanceof ApiError ? err.message : 'Failed to load item.');
     } finally {
       setLoading(false);
     }
@@ -63,7 +65,7 @@ export default function ProductDetailScreen() {
   if (loading) {
     return (
       <Screen style={styles.center}>
-        <ActivityIndicator color={colors.primary} size="large" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </Screen>
     );
   }
@@ -75,26 +77,87 @@ export default function ProductDetailScreen() {
           <Ionicons name="alert-circle-outline" color={colors.danger} size={40} />
         </View>
         <Text style={styles.error}>{error ?? 'Item not found.'}</Text>
-        <Button title="Back to Menu" variant="outline" onPress={() => router.back()} />
+        <Button title="Back to Collection" variant="outline" onPress={() => router.back()} />
       </Screen>
     );
   }
 
-  const imageUrl = product.image_url ?? (product.image ? `${STORAGE_URL}/${product.image}` : null);
+  // Construct gallery items
+  const galleryItems: GalleryItem[] =
+    product.gallery_urls && product.gallery_urls.length > 0
+      ? product.gallery_urls
+      : product.image_url || product.image
+      ? [
+          {
+            key: 'model',
+            label: 'On Model',
+            url: product.image_url ?? `${STORAGE_URL}/${product.image}`,
+            path: product.image ?? '',
+          },
+        ]
+      : [];
+
+  const currentItem = galleryItems[selectedImageIndex] ?? galleryItems[0];
+  const activeImageUrl = currentItem?.url ?? null;
+  const isWhiteBg = currentItem?.key === 'white_bg';
   const unavailable = product.status !== 'active';
 
   return (
     <Screen safeEdges={[]}>
       <ScrollView contentContainerStyle={styles.content}>
+        <!-- Main Media Frame -->
         <View style={styles.imageWrap}>
-          {imageUrl ? (
-            <Image source={{ uri: imageUrl }} style={styles.image} resizeMode="cover" />
+          {activeImageUrl ? (
+            <Image
+              source={{ uri: activeImageUrl }}
+              style={[styles.image, isWhiteBg && styles.imageContain]}
+              resizeMode={isWhiteBg ? 'contain' : 'cover'}
+            />
           ) : (
             <View style={[styles.image, styles.placeholder]}>
-              <Text style={styles.placeholderEmoji}>🍗</Text>
+              <Text style={styles.placeholderEmoji}>👗</Text>
             </View>
           )}
+
+          {currentItem?.label ? (
+            <View style={styles.viewBadge}>
+              <Text style={styles.viewBadgeText}>
+                {currentItem.key === 'model' ? '👗 ' : currentItem.key === 'white_bg' ? '⚪ ' : '📸 '}
+                {currentItem.label}
+              </Text>
+            </View>
+          ) : null}
         </View>
+
+        <!-- Gallery Thumbnails / Angle Switcher -->
+        {galleryItems.length > 1 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.galleryThumbRow}
+          >
+            {galleryItems.map((item, idx) => {
+              const active = idx === selectedImageIndex;
+              return (
+                <Pressable
+                  key={item.key || idx}
+                  onPress={() => setSelectedImageIndex(idx)}
+                  style={[styles.galleryThumbBtn, active && styles.galleryThumbBtnActive]}
+                >
+                  <Image source={{ uri: item.url }} style={styles.galleryThumbImg} resizeMode="cover" />
+                  <View style={styles.galleryThumbMeta}>
+                    <Text style={[styles.galleryThumbLabel, active && styles.galleryThumbLabelActive]}>
+                      {item.label}
+                    </Text>
+                    <Text style={styles.galleryThumbSub}>
+                      {item.key === 'model' ? 'Model View' : item.key === 'white_bg' ? 'Studio Shot' : 'Raw Fabric'}
+                    </Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        ) : null}
 
         <View style={styles.info}>
           {product.category?.name ? (
@@ -115,9 +178,9 @@ export default function ProductDetailScreen() {
             </View>
           ) : null}
           <View style={styles.divider} />
-          <Text style={styles.descLabel}>Description</Text>
+          <Text style={styles.descLabel}>Outfit Details & Fit</Text>
           <Text style={styles.description}>
-            {product.description ?? 'Authentic street food prepared fresh with quality ingredients.'}
+            {product.description ?? 'Curated luxury fashion tailored for curvy silhouettes.'}
           </Text>
         </View>
       </ScrollView>
@@ -125,7 +188,7 @@ export default function ProductDetailScreen() {
       <View style={styles.footer}>
         {addError ? <Text style={styles.addError}>{addError}</Text> : null}
         <Button
-          title={user ? 'Add to Order' : 'Sign In to Order'}
+          title={user ? 'Add to Bag' : 'Sign In to Order'}
           onPress={handleAdd}
           loading={adding}
           style={styles.footerBtn}
@@ -156,12 +219,73 @@ const styles = StyleSheet.create({
   },
   imageWrap: {
     width: '100%',
-    aspectRatio: 1.1,
-    backgroundColor: colors.tint,
+    aspectRatio: 0.95,
+    backgroundColor: '#F9F6F0',
+    position: 'relative',
   },
   image: {
     width: '100%',
     height: '100%',
+  },
+  imageContain: {
+    backgroundColor: '#FFFFFF',
+  },
+  viewBadge: {
+    position: 'absolute',
+    top: spacing.md,
+    left: spacing.md,
+    backgroundColor: 'rgba(25, 22, 20, 0.82)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radius.full,
+  },
+  viewBadgeText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.3,
+  },
+  galleryThumbRow: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    gap: spacing.sm,
+  },
+  galleryThumbBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    padding: 6,
+    paddingRight: 12,
+  },
+  galleryThumbBtnActive: {
+    borderColor: colors.accent,
+    backgroundColor: '#FFF9F2',
+  },
+  galleryThumbImg: {
+    width: 40,
+    height: 48,
+    borderRadius: 4,
+    backgroundColor: '#eee',
+  },
+  galleryThumbMeta: {
+    justifyContent: 'center',
+  },
+  galleryThumbLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.dark,
+  },
+  galleryThumbLabelActive: {
+    color: colors.primaryDark,
+  },
+  galleryThumbSub: {
+    fontSize: 10,
+    color: colors.textMuted,
+    marginTop: 1,
   },
   placeholder: {
     alignItems: 'center',

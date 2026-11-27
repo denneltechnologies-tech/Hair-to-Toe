@@ -22,6 +22,9 @@ yarn-error.log
 /.vscode
 /.zed
 
+# Local raw uploads
+/curves pictures/
+
 # Laravel auth
 /auth.json
 .phpactor.json

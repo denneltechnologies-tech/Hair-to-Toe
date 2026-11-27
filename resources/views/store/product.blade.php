@@ -11,7 +11,7 @@
     }
     .product-detail-layout {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1.05fr 1fr;
         gap: 50px;
         align-items: start;
     }
@@ -19,21 +19,107 @@
         .product-detail-layout { grid-template-columns: 1fr; gap: 30px; }
     }
 
+    .product-gallery-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
     .product-gallery-frame {
+        position: relative;
         border-radius: var(--radius-lg);
         overflow: hidden;
-        background: #f4ede5;
-        height: 600px;
+        background: #fdfbf7;
+        height: 620px;
         border: 1px solid var(--border-color);
         box-shadow: var(--shadow-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     .product-gallery-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: opacity 0.2s ease, transform 0.3s ease;
+    }
+    .product-gallery-img.contain-mode {
+        object-fit: contain;
+        background: #ffffff;
     }
     @media (max-width: 600px) {
-        .product-gallery-frame { height: 420px; }
+        .product-gallery-frame { height: 440px; }
+    }
+
+    .gallery-view-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(25, 22, 20, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #ffffff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 2;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .gallery-thumbs-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .thumb-btn {
+        flex: 1;
+        min-width: 120px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ffffff;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: left;
+    }
+    .thumb-btn:hover {
+        border-color: var(--primary-dark);
+        background: #fdf8f2;
+    }
+    .thumb-btn.active {
+        border-color: #c58b2b;
+        background: #fdf6ec;
+        box-shadow: 0 4px 14px rgba(197, 139, 43, 0.2);
+    }
+    .thumb-btn img {
+        width: 44px;
+        height: 54px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #eee;
+        flex-shrink: 0;
+    }
+    .thumb-btn .thumb-meta {
+        display: flex;
+        flex-direction: column;
+    }
+    .thumb-btn .thumb-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.2;
+    }
+    .thumb-btn .thumb-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
     }
 
     .product-info-panel {
@@ -123,6 +209,8 @@
         justify-content: center;
         gap: 10px;
         transition: all 0.2s;
+        border: none;
+        cursor: pointer;
     }
     .btn-buy-now:hover {
         background: #000;
@@ -141,6 +229,8 @@
         gap: 10px;
         transition: all 0.2s;
         box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
+        border: none;
+        cursor: pointer;
     }
     .btn-whatsapp-inquire:hover {
         background: #1eb855;
@@ -158,10 +248,44 @@
         </a>
     </div>
 
+    @php
+        $gallery = $product->gallery_urls;
+        $primaryImg = $gallery[0]['url'] ?? $product->image_url;
+        $primaryLabel = $gallery[0]['label'] ?? 'Model View';
+    @endphp
+
     <div class="product-detail-layout">
-        <!-- Media -->
-        <div class="product-gallery-frame">
-            <img src="{{ $product->image_url ?: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80' }}" alt="{{ $product->name }}" class="product-gallery-img">
+        <!-- Interactive Multi-Angle Gallery -->
+        <div class="product-gallery-container">
+            <div class="product-gallery-frame">
+                <span id="activeViewBadge" class="gallery-view-badge">
+                    @if(str_contains(strtolower($primaryLabel), 'model')) 👗 @elseif(str_contains(strtolower($primaryLabel), 'studio')) ⚪ @else 📸 @endif
+                    <span id="activeViewBadgeText">{{ $primaryLabel }}</span>
+                </span>
+                <img id="mainProductImg" src="{{ $primaryImg }}" alt="{{ $product->name }}" class="product-gallery-img">
+            </div>
+
+            <!-- View Switcher Thumbnails -->
+            @if(count($gallery) > 1)
+                <div class="gallery-thumbs-row">
+                    @foreach($gallery as $index => $item)
+                        @php
+                            $isWhiteBg = $item['key'] === 'white_bg';
+                            $icon = $item['key'] === 'model' ? '👗' : ($item['key'] === 'white_bg' ? '⚪' : '📸');
+                            $subText = $item['key'] === 'model' ? 'Worn by Model' : ($item['key'] === 'white_bg' ? 'Clean Studio' : 'Natural Fabric');
+                        @endphp
+                        <button type="button" 
+                                class="thumb-btn {{ $index === 0 ? 'active' : '' }}" 
+                                onclick="switchGalleryView('{{ $item['url'] }}', '{{ $item['label'] }}', '{{ $item['key'] }}', this)">
+                            <img src="{{ $item['url'] }}" alt="{{ $item['label'] }}" style="{{ $isWhiteBg ? 'object-fit: contain; background:#fff;' : '' }}">
+                            <div class="thumb-meta">
+                                <span class="thumb-title">{{ $icon }} {{ $item['label'] }}</span>
+                                <span class="thumb-sub">{{ $subText }}</span>
+                            </div>
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <!-- Details -->
@@ -189,7 +313,7 @@
                     <i data-lucide="shopping-bag"></i>
                     <span>Add to Bag</span>
                 </button>
-                <button type="button" id="productPageWhatsAppBtn" onclick="openProductWhatsApp()" class="btn-whatsapp-inquire" style="border: none; cursor: pointer;">
+                <button type="button" id="productPageWhatsAppBtn" onclick="openProductWhatsApp()" class="btn-whatsapp-inquire">
                     <i data-lucide="message-circle"></i>
                     <span>Order on WhatsApp</span>
                 </button>
@@ -219,6 +343,31 @@
 <script>
     let chosenSize = '{{ $product->sizes_list[0] ?? "Standard" }}';
     const productName = '{{ addslashes($product->name) }}';
+
+    function switchGalleryView(url, label, key, btn) {
+        const mainImg = document.getElementById('mainProductImg');
+        const badgeText = document.getElementById('activeViewBadgeText');
+        const badge = document.getElementById('activeViewBadge');
+        if (!mainImg) return;
+
+        mainImg.style.opacity = '0.2';
+        setTimeout(() => {
+            mainImg.src = url;
+            if (key === 'white_bg') {
+                mainImg.classList.add('contain-mode');
+            } else {
+                mainImg.classList.remove('contain-mode');
+            }
+            mainImg.style.opacity = '1';
+            if (badgeText) {
+                const icon = key === 'model' ? '👗 ' : (key === 'white_bg' ? '⚪ ' : '📸 ');
+                badge.innerHTML = icon + '<span>' + label + '</span>';
+            }
+        }, 150);
+
+        document.querySelectorAll('.gallery-thumbs-row .thumb-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+    }
 
     function selectPageSize(size, btn) {
         chosenSize = size;
