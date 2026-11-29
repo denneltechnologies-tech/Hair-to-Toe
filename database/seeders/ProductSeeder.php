@@ -266,5 +266,8 @@ class ProductSeeder extends Seeder
                 $item
             );
         }
+
+        // Clean up obsolete placeholder/unsplash demo products
+        Product::where('image', 'like', '%unsplash.com%')->delete();
     }
 }
