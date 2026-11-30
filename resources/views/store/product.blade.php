@@ -262,7 +262,7 @@
                     @if(str_contains(strtolower($primaryLabel), 'model')) 👗 @elseif(str_contains(strtolower($primaryLabel), 'studio')) ⚪ @else 📸 @endif
                     <span id="activeViewBadgeText">{{ $primaryLabel }}</span>
                 </span>
-                <img id="mainProductImg" src="{{ $primaryImg }}" alt="{{ $product->name }}" class="product-gallery-img">
+                <img id="mainProductImg" src="{{ $primaryImg }}" alt="{{ $product->name }}" class="product-gallery-img" fetchpriority="high" decoding="async">
                 @if($product->has_video)
                     <video id="mainProductVideo" src="{{ $product->video_stream_url }}" controls playsinline loop class="product-gallery-video" style="display:none; width:100%; height:100%; object-fit:cover; background:#000;"></video>
                 @endif
@@ -290,7 +290,7 @@
                         <button type="button" 
                                 class="thumb-btn {{ $index === 0 ? 'active' : '' }}" 
                                 onclick="switchGalleryView('{{ $item['url'] }}', '{{ $item['label'] }}', '{{ $item['key'] }}', this)">
-                            <img src="{{ $item['url'] }}" alt="{{ $item['label'] }}" style="{{ $isWhiteBg ? 'object-fit: contain; background:#fff;' : '' }}">
+                            <img src="{{ $item['url'] }}" alt="{{ $item['label'] }}" loading="lazy" decoding="async" style="{{ $isWhiteBg ? 'object-fit: contain; background:#fff;' : '' }}">
                             <div class="thumb-meta">
                                 <span class="thumb-title">{{ $item['label'] }}</span>
                                 <span class="thumb-sub">{{ $subText }}</span>

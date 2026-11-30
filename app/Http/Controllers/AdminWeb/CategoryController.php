@@ -35,7 +35,7 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'status' => ['required', 'in:active,inactive'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         $imagePath = $request->hasFile('image') ? $request->file('image')->store('categories', 'public') : null;
@@ -47,7 +47,7 @@ class CategoryController extends Controller
             'image' => $imagePath,
         ]);
 
-        return redirect()->route('admin.categories.index')->with('status', 'Category created successfully.');
+        return redirect()->route('admin.categories.index')->with('status', 'Collection created successfully.');
     }
 
     public function edit(Category $category): View
@@ -61,19 +61,24 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'status' => ['required', 'in:active,inactive'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
         if ($request->hasFile('image')) {
-            if ($category->image) {
+            if ($category->image && !str_starts_with($category->image, 'http')) {
                 Storage::disk('public')->delete($category->image);
             }
             $validated['image'] = $request->file('image')->store('categories', 'public');
+        } elseif ($request->boolean('remove_image')) {
+            if ($category->image && !str_starts_with($category->image, 'http')) {
+                Storage::disk('public')->delete($category->image);
+            }
+            $validated['image'] = null;
         }
 
         $category->update($validated);
 
-        return redirect()->route('admin.categories.index')->with('status', 'Category updated successfully.');
+        return redirect()->route('admin.categories.index')->with('status', 'Collection updated successfully.');
     }
 
     public function destroy(Category $category): RedirectResponse

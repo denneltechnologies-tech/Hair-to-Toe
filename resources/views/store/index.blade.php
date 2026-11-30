@@ -1263,7 +1263,7 @@
                     <div class="product-card">
                         <div class="product-media">
                             <a href="{{ route('store.product', $product) }}" style="display: block; width: 100%; height: 100%;">
-                                <img src="{{ $product->image_url ?: asset('storage/products/cream-ruched-hourglass-midi-dress/model.jpg') }}" alt="{{ $product->name }}" class="product-img">
+                                <img src="{{ $product->image_url ?: asset('storage/products/cream-ruched-hourglass-midi-dress/model.jpg') }}" alt="{{ $product->name }}" class="product-img" loading="lazy" decoding="async">
                             </a>
 
                             @if($product->is_featured)
