@@ -292,7 +292,7 @@
                                 onclick="switchGalleryView('{{ $item['url'] }}', '{{ $item['label'] }}', '{{ $item['key'] }}', this)">
                             <img src="{{ $item['url'] }}" alt="{{ $item['label'] }}" style="{{ $isWhiteBg ? 'object-fit: contain; background:#fff;' : '' }}">
                             <div class="thumb-meta">
-                                <span class="thumb-title">{{ $icon }} {{ $item['label'] }}</span>
+                                <span class="thumb-title">{{ $item['label'] }}</span>
                                 <span class="thumb-sub">{{ $subText }}</span>
                             </div>
                         </button>
