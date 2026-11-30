@@ -1120,23 +1120,23 @@
 
     @php
         $defaultCollectionImages = [
-            'Corporate Wears' => asset('storage/categories/corporate-wears.jpg'),
-            'Party Dresses' => asset('storage/categories/party-dresses.jpg'),
-            'Evening Dresses' => asset('storage/categories/evening-dresses.jpg'),
-            'Luxury Wears' => asset('storage/categories/luxury-wears.jpg'),
-            'Two Piece Sets' => asset('storage/categories/two-piece-sets.jpg'),
-            'Casuals' => asset('storage/categories/casuals.jpg'),
-            'Tops, Shirts & Tees' => asset('storage/categories/tops-shirts-tees.jpg'),
-            'Denim' => asset('storage/categories/denim.jpg'),
-            'Tummy Control & Bras' => asset('storage/categories/tummy-control-bras.jpg'),
-            'Pants & Shorts' => asset('storage/categories/pants-shorts.jpg'),
-            'Shoes & Bags' => asset('storage/categories/shoes-bags.jpg'),
-            'Accessories' => asset('storage/categories/accessories.jpg'),
-            'Dresses & Jumpsuits' => asset('storage/categories/dresses-jumpsuits.jpg'),
-            'Tops & Graphic Tees' => asset('storage/categories/tops-graphic-tees.jpg'),
-            'Two-Piece Sets & Co-Ords' => asset('storage/categories/two-piece-sets-co-ords.jpg'),
-            'Pants, Skirts & Denim' => asset('storage/categories/pants-skirts-denim.jpg'),
-            'Accessories & Essentials' => asset('storage/categories/accessories-essentials.jpg'),
+            'Corporate Wears' => asset('storage/categories/corporate-wears.jpg?v=20261130_2'),
+            'Party Dresses' => asset('storage/categories/party-dresses.jpg?v=20261130_2'),
+            'Evening Dresses' => asset('storage/categories/evening-dresses.jpg?v=20261130_2'),
+            'Luxury Wears' => asset('storage/categories/luxury-wears.jpg?v=20261130_2'),
+            'Two Piece Sets' => asset('storage/categories/two-piece-sets.jpg?v=20261130_2'),
+            'Casuals' => asset('storage/categories/casuals.jpg?v=20261130_2'),
+            'Tops, Shirts & Tees' => asset('storage/categories/tops-shirts-tees.jpg?v=20261130_2'),
+            'Denim' => asset('storage/categories/denim.jpg?v=20261130_2'),
+            'Tummy Control & Bras' => asset('storage/categories/tummy-control-bras.jpg?v=20261130_2'),
+            'Pants & Shorts' => asset('storage/categories/pants-shorts.jpg?v=20261130_2'),
+            'Shoes & Bags' => asset('storage/categories/shoes-bags.jpg?v=20261130_2'),
+            'Accessories' => asset('storage/categories/accessories.jpg?v=20261130_2'),
+            'Dresses & Jumpsuits' => asset('storage/categories/dresses-jumpsuits.jpg?v=20261130_2'),
+            'Tops & Graphic Tees' => asset('storage/categories/tops-graphic-tees.jpg?v=20261130_2'),
+            'Two-Piece Sets & Co-Ords' => asset('storage/categories/two-piece-sets-co-ords.jpg?v=20261130_2'),
+            'Pants, Skirts & Denim' => asset('storage/categories/pants-skirts-denim.jpg?v=20261130_2'),
+            'Accessories & Essentials' => asset('storage/categories/accessories-essentials.jpg?v=20261130_2'),
         ];
     @endphp
 
@@ -1158,7 +1158,8 @@
         <div class="collections-grid">
             @foreach($categories as $cat)
                 @php
-                    $tileImg = $cat->image_url ?: ($defaultCollectionImages[$cat->name] ?? asset('storage/categories/' . Str::slug($cat->name) . '.jpg'));
+                    $rawImg = $cat->image_url ?: ($defaultCollectionImages[$cat->name] ?? asset('storage/categories/' . Str::slug($cat->name) . '.jpg'));
+                    $tileImg = $rawImg . (str_contains($rawImg, '?') ? '' : '?v=20261130_2');
                 @endphp
                 <a href="{{ route('store.index', ['category' => $cat->id]) }}#catalog" class="collection-tile {{ request('category') == $cat->id ? 'active-tile' : '' }}">
                     <div class="collection-tile-media">
@@ -1272,6 +1273,12 @@
                             @if(!empty($product->gallery) && count($product->gallery) > 1)
                                 <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(25, 22, 20, 0.78); backdrop-filter: blur(4px); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; pointer-events: none; z-index: 1;">
                                     {{ count($product->gallery) }} Views
+                                </div>
+                            @endif
+
+                            @if($product->has_video)
+                                <div style="position: absolute; bottom: 10px; right: 10px; background: rgba(0, 40, 90, 0.88); backdrop-filter: blur(4px); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; pointer-events: none; z-index: 1;">
+                                    🎬 Video
                                 </div>
                             @endif
 

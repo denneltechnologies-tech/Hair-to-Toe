@@ -19,7 +19,7 @@
         @else
         <div class="table-wrap">
         <table>
-            <thead><tr><th>Photo / Angles</th><th>Outfit Name</th><th>Collection</th><th>Sizes</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Photo / Perspectives</th><th>Outfit Name</th><th>Collection</th><th>Sizes</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
                 @foreach($products as $product)
                 <tr>
@@ -31,11 +31,22 @@
                                 <span class="muted" style="font-size:24px;">👗</span>
                             @endif
 
-                            @if(!empty($product->gallery) && count($product->gallery) > 1)
-                                <span class="badge" style="background:#f1e6d4; color:#85581a; font-size:11px; padding:3px 6px; border-radius:4px; font-weight:600;" title="Customer can view Model, Studio, and Real photos">
-                                    {{ count($product->gallery) }} views
-                                </span>
-                            @endif
+                            <div style="display: flex; flex-direction: column; gap: 4px;">
+                                @php
+                                    $galleryCount = is_array($product->gallery) ? count($product->gallery) : ($product->image ? 1 : 0);
+                                @endphp
+                                @if($galleryCount > 0)
+                                    <span class="badge" style="background:{{ $galleryCount >= 6 ? '#e8f5e9' : '#f1e6d4' }}; color:{{ $galleryCount >= 6 ? '#2e7d32' : '#85581a' }}; font-size:11px; padding:2px 6px; border-radius:4px; font-weight:600;" title="{{ $galleryCount }} of 6 photo angles configured">
+                                        {{ $galleryCount }}/6 views
+                                    </span>
+                                @endif
+
+                                @if($product->has_video)
+                                    <span class="badge" style="background:#004085; color:#fff; font-size:10px; padding:2px 6px; border-radius:4px; font-weight:600;" title="Includes video lookbook">
+                                        🎬 Video
+                                    </span>
+                                @endif
+                            </div>
                         </div>
                     </td>
                     <td>

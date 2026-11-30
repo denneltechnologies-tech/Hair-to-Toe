@@ -2,7 +2,7 @@
 
 @section('title', 'Add Clothing Item')
 @section('content')
-    <div class="card" style="max-width:720px;">
+    <div class="card" style="max-width:820px;">
         <div class="page-head">
             <h3 class="page-title">Add Clothing Item</h3>
             <a href="{{ route('admin.products.index') }}" class="btn btn-secondary btn-sm">Back to Items</a>
@@ -63,34 +63,93 @@
                 </label>
             </div>
 
-            <!-- Multi-Image Perspectives -->
-            <div style="background: #fdfbf7; border: 1px solid #ebdccb; border-radius: 8px; padding: 18px; margin: 24px 0;">
-                <h4 style="margin: 0 0 12px 0; font-size: 15px; color: #222;">Product Photos & Multi-Angle Views</h4>
-                <p style="font-size: 12px; color: #666; margin-bottom: 16px;">
-                    Provide multiple perspectives so customers can see the outfit on a character/model, on a pure studio white background, and as a real shop photo.
+            <!-- Multi-Image Perspectives (6 Slots Total) -->
+            <div style="background: #fdfbf7; border: 1px solid #ebdccb; border-radius: 10px; padding: 22px; margin: 26px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                    <h4 style="margin: 0; font-size: 16px; color: #191614; font-weight: 700;">📸 Multi-Angle Perspectives (6 Images Total)</h4>
+                    <span class="badge" style="background:#e8f4fd; color:#0c5460; font-size:11px; padding:4px 8px; border-radius:4px; font-weight:600;">2 Model • 2 Studio • 2 Real</span>
+                </div>
+                <p style="font-size: 12px; color: #666; margin-bottom: 20px; line-height: 1.5;">
+                    Provide comprehensive perspectives so shoppers can inspect how the outfit looks on a curvy model, under clean studio lighting on pure white background, and in natural ambient shop lighting.
+                </p>
+
+                <!-- Section 1: 👗 On Model (2 Images) -->
+                <div style="background:#fff; border:1px solid #eee; border-radius:8px; padding:16px; margin-bottom:16px;">
+                    <h5 style="margin:0 0 10px 0; font-size:14px; color:#222; font-weight:600;">👗 1. On Model Views (2 Images)</h5>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Model View 1 (Primary Cover Photo) *</label>
+                            <input type="file" name="image" accept="image/*">
+                            <div class="hint">Main full-length model pose. Displayed on catalog listings.</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Model View 2 (Alternate Look / Angle)</label>
+                            <input type="file" name="image_model_2" accept="image/*">
+                            <div class="hint">Back view, side turn, or alternate styling pose on model.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: ⚪ Studio White Background (2 Images) -->
+                <div style="background:#fff; border:1px solid #eee; border-radius:8px; padding:16px; margin-bottom:16px;">
+                    <h5 style="margin:0 0 10px 0; font-size:14px; color:#222; font-weight:600;">⚪ 2. Studio Cutout Views (2 Images - Pure White Background)</h5>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Studio View 1 (Front Cutout)</label>
+                            <input type="file" name="image_white_bg" accept="image/*">
+                            <div class="hint">Front view cutout of the garment on pure white #FFF background.</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Studio View 2 (Back / Detail Cutout)</label>
+                            <input type="file" name="image_white_bg_2" accept="image/*">
+                            <div class="hint">Back or detail cutout on pure white #FFF background.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: 📸 Real Shop Photos (2 Images) -->
+                <div style="background:#fff; border:1px solid #eee; border-radius:8px; padding:16px; margin-bottom:0;">
+                    <h5 style="margin:0 0 10px 0; font-size:14px; color:#222; font-weight:600;">📸 3. Real Shop & Fabric Photos (2 Images - Natural Light)</h5>
+                    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Real Photo 1 (Natural Shop Front)</label>
+                            <input type="file" name="image_original" accept="image/*">
+                            <div class="hint">Raw, unedited shop hanger/mannequin photo in ambient room light.</div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="font-size:12px; font-weight:600;">Real Photo 2 (Fabric & Texture Close-up)</label>
+                            <input type="file" name="image_original_2" accept="image/*">
+                            <div class="hint">Close-up of stitching, fabric texture, seams, and drape.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Video Showcase -->
+            <div style="background: #f4f8fb; border: 1px solid #cce5ff; border-radius: 10px; padding: 22px; margin: 26px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                    <h4 style="margin: 0; font-size: 16px; color: #004085; font-weight: 700;">🎬 Product Video Lookbook</h4>
+                    <span class="badge" style="background:#004085; color:#fff; font-size:11px; padding:4px 8px; border-radius:4px; font-weight:600;">Interactive Player</span>
+                </div>
+                <p style="font-size: 12px; color: #555; margin-bottom: 16px; line-height: 1.5;">
+                    Upload a runway clip or garment video so customers can watch the fabric flow and movement before purchasing.
                 </p>
 
                 <div class="form-group" style="margin-bottom: 16px;">
-                    <label style="font-weight: 600;">👗 1. Model / Character View (Primary Cover Photo)</label>
-                    <input type="file" name="image" accept="image/*">
-                    <div class="hint">Worn by model or virtual character. This will be shown on product listing cards.</div>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 16px;">
-                    <label style="font-weight: 600;">⚪ 2. Studio View (Pure White Background)</label>
-                    <input type="file" name="image_white_bg" accept="image/*">
-                    <div class="hint">Clean isolated studio cutout of the garment on a white background.</div>
+                    <label style="font-weight: 600;">Upload Video File (MP4, WebM, MOV - Max 50MB)</label>
+                    <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime">
+                    <div class="hint">Direct video file will be hosted and served seamlessly on the product page.</div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label style="font-weight: 600;">📸 3. Real Shop Photo (Natural Ambient Light / Fabric)</label>
-                    <input type="file" name="image_original" accept="image/*">
-                    <div class="hint">The raw, authentic shop or hanger photo showing true fabric texture and drape.</div>
+                    <label style="font-weight: 600;">OR Video Streaming URL</label>
+                    <input type="url" name="video_url" value="{{ old('video_url') }}" placeholder="https://cdn.example.com/videos/outfit-runway.mp4">
+                    <div class="hint">Optional CDN, Cloudflare Stream, or direct video link.</div>
                 </div>
             </div>
 
             <div style="margin-top: 24px;">
-                <button type="submit" class="btn btn-primary">Save Clothing Item</button>
+                <button type="submit" class="btn btn-primary" style="padding:12px 28px; font-size:15px;">Save Clothing Item</button>
             </div>
         </form>
     </div>

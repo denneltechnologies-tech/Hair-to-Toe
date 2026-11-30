@@ -57,6 +57,10 @@ export interface Product {
   image_url: string | null;
   gallery?: Record<string, string> | null;
   gallery_urls?: GalleryItem[] | null;
+  video_path?: string | null;
+  video_url?: string | null;
+  video_stream_url?: string | null;
+  has_video?: boolean;
   status: string;
   category?: Category | null;
 }

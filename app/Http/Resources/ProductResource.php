@@ -19,6 +19,10 @@ class ProductResource extends JsonResource
             'image_url' => $this->image_url,
             'gallery' => $this->gallery,
             'gallery_urls' => $this->gallery_urls,
+            'video_path' => $this->video_path,
+            'video_url' => $this->video_url,
+            'video_stream_url' => $this->video_stream_url,
+            'has_video' => $this->has_video,
             'status' => $this->status,
             'category' => $this->whenLoaded('category', fn () => new CategoryResource($this->category)),
         ];

@@ -41,25 +41,37 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'sizes' => ['nullable', 'string', 'max:255'],
             'status' => ['required', 'in:active,inactive'],
+            // 2 on-model views
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_model_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // 2 studio white-bg views
             'image_white_bg' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_white_bg_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // 2 real shop photos
             'image_original' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_original_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // Video options
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime,video/x-msvideo', 'max:51200'],
+            'video_url' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $modelPath = $request->hasFile('image') ? $request->file('image')->store('products', 'public') : null;
-        $wbPath = $request->hasFile('image_white_bg') ? $request->file('image_white_bg')->store('products', 'public') : null;
-        $origPath = $request->hasFile('image_original') ? $request->file('image_original')->store('products', 'public') : null;
+        $slots = [
+            'model' => 'image',
+            'model_2' => 'image_model_2',
+            'white_bg' => 'image_white_bg',
+            'white_bg_2' => 'image_white_bg_2',
+            'original' => 'image_original',
+            'original_2' => 'image_original_2',
+        ];
 
         $gallery = [];
-        if ($modelPath) {
-            $gallery['model'] = $modelPath;
+        foreach ($slots as $key => $inputName) {
+            if ($request->hasFile($inputName)) {
+                $gallery[$key] = $request->file($inputName)->store('products', 'public');
+            }
         }
-        if ($wbPath) {
-            $gallery['white_bg'] = $wbPath;
-        }
-        if ($origPath) {
-            $gallery['original'] = $origPath;
-        }
+
+        $videoPath = $request->hasFile('video') ? $request->file('video')->store('products/videos', 'public') : null;
 
         Product::create([
             'category_id' => $validated['category_id'] ?? null,
@@ -69,11 +81,13 @@ class ProductController extends Controller
             'sizes' => $validated['sizes'] ?? null,
             'is_featured' => $request->boolean('is_featured'),
             'status' => $validated['status'],
-            'image' => $modelPath ?? $wbPath ?? $origPath,
+            'image' => $gallery['model'] ?? $gallery['model_2'] ?? $gallery['white_bg'] ?? $gallery['original'] ?? null,
             'gallery' => !empty($gallery) ? $gallery : null,
+            'video_path' => $videoPath,
+            'video_url' => $validated['video_url'] ?? null,
         ]);
 
-        return redirect()->route('admin.products.index')->with('status', 'Product created successfully with gallery images.');
+        return redirect()->route('admin.products.index')->with('status', 'Product created successfully with gallery and video.');
     }
 
     public function edit(Product $product): View
@@ -92,44 +106,75 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'sizes' => ['nullable', 'string', 'max:255'],
             'status' => ['required', 'in:active,inactive'],
+            // 2 on-model views
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_model_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // 2 studio white-bg views
             'image_white_bg' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_white_bg_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // 2 real shop photos
             'image_original' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'image_original_2' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            // Video options
+            'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm,video/quicktime,video/x-msvideo', 'max:51200'],
+            'video_url' => ['nullable', 'string', 'max:500'],
         ]);
 
         $validated['is_featured'] = $request->boolean('is_featured');
         $gallery = is_array($product->gallery) ? $product->gallery : [];
 
-        // 1. Model / Primary image
-        if ($request->hasFile('image')) {
-            if (!empty($gallery['model']) && !str_starts_with($gallery['model'], 'http')) {
-                Storage::disk('public')->delete($gallery['model']);
+        $slots = [
+            'model' => 'image',
+            'model_2' => 'image_model_2',
+            'white_bg' => 'image_white_bg',
+            'white_bg_2' => 'image_white_bg_2',
+            'original' => 'image_original',
+            'original_2' => 'image_original_2',
+        ];
+
+        foreach ($slots as $key => $inputName) {
+            if ($request->hasFile($inputName)) {
+                if (!empty($gallery[$key]) && !str_starts_with($gallery[$key], 'http')) {
+                    Storage::disk('public')->delete($gallery[$key]);
+                }
+                $gallery[$key] = $request->file($inputName)->store('products', 'public');
+            } elseif ($request->boolean('remove_' . $key)) {
+                if (!empty($gallery[$key]) && !str_starts_with($gallery[$key], 'http')) {
+                    Storage::disk('public')->delete($gallery[$key]);
+                }
+                unset($gallery[$key]);
             }
-            $modelPath = $request->file('image')->store('products', 'public');
-            $gallery['model'] = $modelPath;
-            $validated['image'] = $modelPath;
         }
 
-        // 2. White BG studio cutout image
-        if ($request->hasFile('image_white_bg')) {
-            if (!empty($gallery['white_bg']) && !str_starts_with($gallery['white_bg'], 'http')) {
-                Storage::disk('public')->delete($gallery['white_bg']);
-            }
-            $gallery['white_bg'] = $request->file('image_white_bg')->store('products', 'public');
+        // Primary cover image preference
+        if (isset($gallery['model'])) {
+            $validated['image'] = $gallery['model'];
+        } elseif (isset($gallery['model_2'])) {
+            $validated['image'] = $gallery['model_2'];
+        } elseif (!empty($gallery)) {
+            $validated['image'] = reset($gallery);
+        } else {
+            $validated['image'] = $product->image;
         }
 
-        // 3. Raw shop / fabric photo
-        if ($request->hasFile('image_original')) {
-            if (!empty($gallery['original']) && !str_starts_with($gallery['original'], 'http')) {
-                Storage::disk('public')->delete($gallery['original']);
+        $validated['gallery'] = !empty($gallery) ? $gallery : null;
+
+        // Video handling
+        if ($request->hasFile('video')) {
+            if ($product->video_path && !str_starts_with($product->video_path, 'http')) {
+                Storage::disk('public')->delete($product->video_path);
             }
-            $gallery['original'] = $request->file('image_original')->store('products', 'public');
+            $validated['video_path'] = $request->file('video')->store('products/videos', 'public');
+        } elseif ($request->boolean('remove_video')) {
+            if ($product->video_path && !str_starts_with($product->video_path, 'http')) {
+                Storage::disk('public')->delete($product->video_path);
+            }
+            $validated['video_path'] = null;
+        } else {
+            $validated['video_path'] = $product->video_path;
         }
 
-        if (empty($validated['image'])) {
-            $validated['image'] = $gallery['model'] ?? $gallery['white_bg'] ?? $gallery['original'] ?? $product->image;
-        }
-        $validated['gallery'] = $gallery;
+        $validated['video_url'] = $request->input('video_url');
 
         $product->update($validated);
 
@@ -147,6 +192,9 @@ class ProductController extends Controller
                     Storage::disk('public')->delete($p);
                 }
             }
+        }
+        if ($product->video_path && !str_starts_with($product->video_path, 'http')) {
+            Storage::disk('public')->delete($product->video_path);
         }
         $product->delete();
 

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '../../../components/Button';
 import { Screen } from '../../../components/Screen';
@@ -122,7 +122,7 @@ export default function ProductDetailScreen() {
           {currentItem?.label ? (
             <View style={styles.viewBadge}>
               <Text style={styles.viewBadgeText}>
-                {currentItem.key === 'model' ? '👗 ' : currentItem.key === 'white_bg' ? '⚪ ' : '📸 '}
+                {currentItem.key?.includes('model') ? '👗 ' : currentItem.key?.includes('white_bg') ? '⚪ ' : '📸 '}
                 {currentItem.label}
               </Text>
             </View>
@@ -138,6 +138,8 @@ export default function ProductDetailScreen() {
           >
             {galleryItems.map((item, idx) => {
               const active = idx === selectedImageIndex;
+              const isModel = item.key?.includes('model');
+              const isWhite = item.key?.includes('white_bg');
               return (
                 <Pressable
                   key={item.key || idx}
@@ -150,13 +152,23 @@ export default function ProductDetailScreen() {
                       {item.label}
                     </Text>
                     <Text style={styles.galleryThumbSub}>
-                      {item.key === 'model' ? 'Model View' : item.key === 'white_bg' ? 'Studio Shot' : 'Raw Fabric'}
+                      {isModel ? 'On Model' : isWhite ? 'Studio View' : 'Real Photo'}
                     </Text>
                   </View>
                 </Pressable>
               );
             })}
           </ScrollView>
+        ) : null}
+
+        {product.has_video && product.video_stream_url ? (
+          <Pressable
+            style={styles.videoWatchBtn}
+            onPress={() => Linking.openURL(product.video_stream_url!)}
+          >
+            <Ionicons name="play-circle" size={20} color="#c58b2b" />
+            <Text style={styles.videoWatchText}>Watch Outfit Runway Video Lookbook 🎬</Text>
+          </Pressable>
         ) : null}
 
         <View style={styles.info}>
@@ -286,6 +298,26 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: colors.textMuted,
     marginTop: 1,
+  },
+  videoWatchBtn: {
+    marginHorizontal: spacing.md,
+    marginTop: spacing.xs,
+    marginBottom: spacing.sm,
+    backgroundColor: '#FFF8EE',
+    borderWidth: 1.5,
+    borderColor: '#c58b2b',
+    borderRadius: radius.md,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  videoWatchText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#85581a',
   },
   placeholder: {
     alignItems: 'center',
