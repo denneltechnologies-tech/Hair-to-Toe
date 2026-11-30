@@ -24,55 +24,62 @@ class HeroSlideSeeder extends Seeder
             HeroSetting::set('hero_mode', 'both');
         }
 
-        // Default Editorial Slides (only if database is empty)
-        if (HeroSlide::count() === 0) {
-            HeroSlide::create([
+        // Default Editorial Slides
+        $slides = [
+            [
                 'title' => 'The Accra Luxury Silhouette',
                 'subtitle' => 'Sculpted tailoring crafted for confident everyday elegance.',
                 'tag' => 'EDITORIAL • SS26',
                 'media_type' => 'image',
-                'image_path' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80',
+                'image_path' => 'products/cream-ruched-hourglass-midi-dress/model.jpg',
                 'button_text' => 'Explore Collections',
                 'button_link' => '#catalog',
                 'sort_order' => 1,
                 'is_active' => true,
-            ]);
-
-            HeroSlide::create([
+            ],
+            [
                 'title' => 'Sensational Evening Gala',
                 'subtitle' => 'Floor-sweeping contours and refined party statements.',
                 'tag' => 'EVENING DRESSES',
                 'media_type' => 'image',
-                'image_path' => 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80',
+                'image_path' => 'products/sapphire-blue-halter-evening-gown/model.jpg',
                 'button_text' => 'Shop Evening Gowns',
-                'button_link' => route('store.index', ['category' => 3]),
+                'button_link' => '#catalog',
                 'sort_order' => 2,
                 'is_active' => true,
-            ]);
-
-            HeroSlide::create([
+            ],
+            [
                 'title' => 'Signature Corporate Elegance',
                 'subtitle' => 'Executive power blazers and chic two-piece coordination.',
                 'tag' => 'CORPORATE EDIT',
                 'media_type' => 'image',
-                'image_path' => 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80',
+                'image_path' => 'products/camel-tailored-belted-midi-dress/model.jpg',
                 'button_text' => 'View Corporate Wear',
-                'button_link' => route('store.index', ['category' => 1]),
+                'button_link' => '#catalog',
                 'sort_order' => 3,
                 'is_active' => true,
-            ]);
-
-            HeroSlide::create([
+            ],
+            [
                 'title' => 'Casuals & Essential Luxe',
                 'subtitle' => 'Effortless daytime chic sculpted with comfort in mind.',
                 'tag' => 'NEW CASUALS',
                 'media_type' => 'image',
-                'image_path' => 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80',
+                'image_path' => 'products/mustard-glow-ribbed-plisse-set/model.jpg',
                 'button_text' => 'Browse Catalog',
                 'button_link' => '#catalog',
                 'sort_order' => 4,
                 'is_active' => true,
-            ]);
+            ],
+        ];
+
+        foreach ($slides as $slideData) {
+            HeroSlide::updateOrCreate(
+                ['title' => $slideData['title']],
+                $slideData
+            );
         }
+
+        // Clean up any legacy unsplash slides
+        HeroSlide::where('image_path', 'like', '%unsplash.com%')->delete();
     }
 }

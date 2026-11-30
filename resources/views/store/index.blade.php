@@ -1119,19 +1119,24 @@
     </div>
 
     @php
-        $collectionImages = [
-            'Corporate Wears' => 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80',
-            'Party Dresses' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
-            'Evening Dresses' => 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
-            'Luxury Wears' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
-            'Two Piece Sets' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
-            'Casuals' => 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80',
-            'Tops, Shirts & Tees' => 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80',
-            'Denim' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80',
-            'Tummy Control & Bras' => 'https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?auto=format&fit=crop&w=800&q=80',
-            'Pants & Shorts' => 'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=800&q=80',
-            'Shoes & Bags' => 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80',
-            'Accessories' => 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80',
+        $defaultCollectionImages = [
+            'Corporate Wears' => asset('storage/categories/corporate-wears.jpg'),
+            'Party Dresses' => asset('storage/categories/party-dresses.jpg'),
+            'Evening Dresses' => asset('storage/categories/evening-dresses.jpg'),
+            'Luxury Wears' => asset('storage/categories/luxury-wears.jpg'),
+            'Two Piece Sets' => asset('storage/categories/two-piece-sets.jpg'),
+            'Casuals' => asset('storage/categories/casuals.jpg'),
+            'Tops, Shirts & Tees' => asset('storage/categories/tops-shirts-tees.jpg'),
+            'Denim' => asset('storage/categories/denim.jpg'),
+            'Tummy Control & Bras' => asset('storage/categories/tummy-control-bras.jpg'),
+            'Pants & Shorts' => asset('storage/categories/pants-shorts.jpg'),
+            'Shoes & Bags' => asset('storage/categories/shoes-bags.jpg'),
+            'Accessories' => asset('storage/categories/accessories.jpg'),
+            'Dresses & Jumpsuits' => asset('storage/categories/dresses-jumpsuits.jpg'),
+            'Tops & Graphic Tees' => asset('storage/categories/tops-graphic-tees.jpg'),
+            'Two-Piece Sets & Co-Ords' => asset('storage/categories/two-piece-sets-co-ords.jpg'),
+            'Pants, Skirts & Denim' => asset('storage/categories/pants-skirts-denim.jpg'),
+            'Accessories & Essentials' => asset('storage/categories/accessories-essentials.jpg'),
         ];
     @endphp
 
@@ -1153,7 +1158,7 @@
         <div class="collections-grid">
             @foreach($categories as $cat)
                 @php
-                    $tileImg = $collectionImages[$cat->name] ?? 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80';
+                    $tileImg = $cat->image_url ?: ($defaultCollectionImages[$cat->name] ?? asset('storage/categories/' . Str::slug($cat->name) . '.jpg'));
                 @endphp
                 <a href="{{ route('store.index', ['category' => $cat->id]) }}#catalog" class="collection-tile {{ request('category') == $cat->id ? 'active-tile' : '' }}">
                     <div class="collection-tile-media">
@@ -1257,7 +1262,7 @@
                     <div class="product-card">
                         <div class="product-media">
                             <a href="{{ route('store.product', $product) }}" style="display: block; width: 100%; height: 100%;">
-                                <img src="{{ $product->image_url ?: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80' }}" alt="{{ $product->name }}" class="product-img">
+                                <img src="{{ $product->image_url ?: asset('storage/products/cream-ruched-hourglass-midi-dress/model.jpg') }}" alt="{{ $product->name }}" class="product-img">
                             </a>
 
                             @if($product->is_featured)
