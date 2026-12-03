@@ -19,7 +19,13 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', [StorefrontController::class, 'index'])->name('store.index');
+Route::get('/shop', [StorefrontController::class, 'shop'])->name('store.shop');
 Route::get('/product/{product}', [StorefrontController::class, 'show'])->name('store.product');
+Route::get('/cart', [StorefrontController::class, 'cartView'])->name('store.cart');
+Route::get('/wishlist', [StorefrontController::class, 'wishlistView'])->name('store.wishlist');
+Route::get('/about', [StorefrontController::class, 'aboutView'])->name('store.about');
+Route::get('/contact', [StorefrontController::class, 'contactView'])->name('store.contact');
+Route::get('/policy', [StorefrontController::class, 'policyView'])->name('store.policy');
 Route::get('/checkout', [StorefrontController::class, 'checkoutView'])->name('store.checkout');
 Route::post('/checkout', [StorefrontController::class, 'checkout'])->name('store.checkout.submit');
 Route::get('/order/{order_number}/success', [StorefrontController::class, 'orderSuccess'])->name('store.order.success');

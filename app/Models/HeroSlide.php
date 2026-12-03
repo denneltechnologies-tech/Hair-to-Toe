@@ -40,11 +40,11 @@ class HeroSlide extends Model
             return $this->image_path;
         }
 
-        if (str_starts_with($this->image_path, '/storage/')) {
+        if (str_starts_with($this->image_path, '/storage/') || str_starts_with($this->image_path, '/images/')) {
             return $this->image_path;
         }
 
-        if (str_starts_with($this->image_path, 'storage/')) {
+        if (str_starts_with($this->image_path, 'storage/') || str_starts_with($this->image_path, 'images/')) {
             return '/' . $this->image_path;
         }
 

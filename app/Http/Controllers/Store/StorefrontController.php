@@ -27,59 +27,108 @@ class StorefrontController extends Controller
     ) {}
 
     /**
-     * Display the main Curves & Tees catalog storefront.
+     * Display the main Curves & Tees boutique homepage (or delegate filter queries to shop).
      */
     public function index(Request $request): View
     {
+        if ($request->hasAny(['category', 'search', 'q', 'sort', 'min_price', 'max_price'])) {
+            return $this->shop($request);
+        }
+
         $categories = Category::where('status', Category::STATUS_ACTIVE)
             ->withCount(['products' => fn($q) => $q->where('status', Product::STATUS_ACTIVE)])
+            ->orderBy('id')
+            ->get();
+
+        $allProducts = Product::where('status', Product::STATUS_ACTIVE)
+            ->with('category')
+            ->latest()
+            ->get();
+
+        $featuredProducts = $allProducts->where('is_featured', true)->values();
+        if ($featuredProducts->isEmpty()) {
+            $featuredProducts = $allProducts->take(8)->values();
+        }
+
+        $heroSlides = HeroSlide::where('is_active', true)->orderBy('sort_order', 'asc')->get();
+        $heroSettings = [
+            'hero_badge' => HeroSetting::get('hero_badge', 'LUXURY BOUTIQUE, MADINA'),
+            'hero_title' => HeroSetting::get('hero_title', 'Quality *every time*'),
+            'hero_subtitle' => HeroSetting::get('hero_subtitle', 'Dresses, sets and jumpsuits from Madina.'),
+            'hero_video_url' => HeroSetting::get('hero_video_url', ''),
+            'hero_video_title' => HeroSetting::get('hero_video_title', 'Curves and Tees • Madina Boutique'),
+            'hero_video_caption' => HeroSetting::get('hero_video_caption', 'Quality dresses, sets and jumpsuits from Madina, Accra.'),
+            'hero_mode' => HeroSetting::get('hero_mode', 'slides'),
+        ];
+
+        return view('store.index', compact('categories', 'allProducts', 'featuredProducts', 'heroSlides', 'heroSettings'));
+    }
+
+    /**
+     * Display the dedicated Shop Collection catalog with facets, layout switcher, and sorting.
+     */
+    public function shop(Request $request): View
+    {
+        $categories = Category::where('status', Category::STATUS_ACTIVE)
+            ->withCount(['products' => fn($q) => $q->where('status', Product::STATUS_ACTIVE)])
+            ->orderBy('id')
             ->get();
 
         $query = Product::where('status', Product::STATUS_ACTIVE)->with('category');
 
         $activeCategory = null;
         if ($request->filled('category')) {
-            $catId = $request->get('category');
-            $query->where('category_id', $catId);
-            $activeCategory = $categories->firstWhere('id', $catId);
+            $catParam = $request->get('category');
+            if (is_numeric($catParam)) {
+                $activeCategory = $categories->firstWhere('id', (int) $catParam);
+            } else {
+                $activeCategory = $categories->first(fn($c) => Str::slug($c->name) === Str::slug($catParam) || strcasecmp($c->name, $catParam) === 0);
+            }
+            if ($activeCategory) {
+                $query->where('category_id', $activeCategory->id);
+            }
         }
 
-        $search = $request->get('search');
-        if (!empty($search)) {
+        $search = trim((string) ($request->get('q') ?? $request->get('search') ?? ''));
+        if ($search !== '') {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('description', 'like', "%{$search}%");
             });
         }
 
+        $minPrice = $request->filled('min_price') && is_numeric($request->get('min_price')) ? (float) $request->get('min_price') : null;
+        $maxPrice = $request->filled('max_price') && is_numeric($request->get('max_price')) ? (float) $request->get('max_price') : null;
+
+        if ($minPrice !== null) {
+            $query->where('price', '>=', $minPrice);
+        }
+        if ($maxPrice !== null) {
+            $query->where('price', '<=', $maxPrice);
+        }
+
         $sort = $request->get('sort', 'latest');
         match ($sort) {
-            'price_asc' => $query->orderBy('price', 'asc'),
-            'price_desc' => $query->orderBy('price', 'desc'),
-            'name_asc' => $query->orderBy('name', 'asc'),
+            'price_asc', 'low' => $query->orderBy('price', 'asc'),
+            'price_desc', 'high' => $query->orderBy('price', 'desc'),
+            'name_asc', 'az' => $query->orderBy('name', 'asc'),
+            'name_desc', 'za' => $query->orderBy('name', 'desc'),
             default => $query->latest(),
         };
 
         $products = $query->paginate(12)->withQueryString();
+        $totalActiveCount = Product::where('status', Product::STATUS_ACTIVE)->count();
 
-        $featuredProducts = Product::where('status', Product::STATUS_ACTIVE)
-            ->where('is_featured', true)
-            ->with('category')
-            ->take(4)
-            ->get();
-
-        $heroSlides = HeroSlide::where('is_active', true)->orderBy('sort_order', 'asc')->get();
-        $heroSettings = [
-            'hero_badge' => HeroSetting::get('hero_badge', 'NEW COLLECTION • READY-TO-WEAR'),
-            'hero_title' => HeroSetting::get('hero_title', "Accra's Premier Destination for *Curve-Flattering* Luxury"),
-            'hero_subtitle' => HeroSetting::get('hero_subtitle', 'Celebrating every curve with sculpted corporate wear, radiant evening silhouettes, luxury party dresses, and signature essentials.'),
-            'hero_video_url' => HeroSetting::get('hero_video_url', 'https://assets.mixkit.co/videos/preview/mixkit-fashion-model-in-a-photoshoot-wearing-a-red-dress-34440-large.mp4'),
-            'hero_video_title' => HeroSetting::get('hero_video_title', 'Curves & Tees • Runway Lookbook'),
-            'hero_video_caption' => HeroSetting::get('hero_video_caption', 'Editorial highlights from our latest Accra ready-to-wear showroom release.'),
-            'hero_mode' => HeroSetting::get('hero_mode', 'both'),
-        ];
-
-        return view('store.index', compact('categories', 'products', 'featuredProducts', 'activeCategory', 'search', 'sort', 'heroSlides', 'heroSettings'));
+        return view('store.shop', compact(
+            'categories',
+            'products',
+            'activeCategory',
+            'search',
+            'sort',
+            'minPrice',
+            'maxPrice',
+            'totalActiveCount'
+        ));
     }
 
     /**
@@ -97,19 +146,60 @@ class StorefrontController extends Controller
                 'price' => (float) $product->price,
                 'price_formatted' => 'GH₵ ' . number_format((float) $product->price, 2),
                 'image_url' => $product->image_url,
+                'gallery_urls' => $product->gallery_urls,
+                'has_video' => $product->has_video,
+                'video_stream_url' => $product->video_stream_url,
                 'sizes' => $product->sizes_list,
                 'category' => $product->category?->name,
+                'product_url' => route('store.product', $product),
                 'whatsapp_inquiry_url' => $this->whatsAppService->getProductInquiryUrl($product->name),
             ]);
         }
 
         $relatedProducts = Product::where('status', Product::STATUS_ACTIVE)
-            ->where('category_id', $product->category_id)
             ->where('id', '!=', $product->id)
-            ->take(4)
+            ->when($product->category_id, fn($q) => $q->orderByRaw('CASE WHEN category_id = ? THEN 0 ELSE 1 END', [$product->category_id]))
+            ->latest()
+            ->take(8)
             ->get();
 
-        return view('store.product', compact('product', 'relatedProducts'));
+        $prevProduct = Product::where('status', Product::STATUS_ACTIVE)
+            ->where('id', '<', $product->id)
+            ->orderByDesc('id')
+            ->first() ?? Product::where('status', Product::STATUS_ACTIVE)->orderByDesc('id')->first();
+
+        $nextProduct = Product::where('status', Product::STATUS_ACTIVE)
+            ->where('id', '>', $product->id)
+            ->orderBy('id')
+            ->first() ?? Product::where('status', Product::STATUS_ACTIVE)->orderBy('id')->first();
+
+        return view('store.product', compact('product', 'relatedProducts', 'prevProduct', 'nextProduct'));
+    }
+
+    public function cartView(): View
+    {
+        return view('store.cart');
+    }
+
+    public function wishlistView(): View
+    {
+        $products = Product::where('status', Product::STATUS_ACTIVE)->with('category')->latest()->get();
+        return view('store.wishlist', compact('products'));
+    }
+
+    public function aboutView(): View
+    {
+        return view('store.about');
+    }
+
+    public function contactView(): View
+    {
+        return view('store.contact');
+    }
+
+    public function policyView(): View
+    {
+        return view('store.policy');
     }
 
     /**

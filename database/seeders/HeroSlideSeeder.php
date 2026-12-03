@@ -8,66 +8,50 @@ use Illuminate\Database\Seeder;
 
 class HeroSlideSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Only seed default settings if not already customized by user
         if (!HeroSetting::where('key', 'hero_title')->exists()) {
-            HeroSetting::set('hero_badge', 'NEW COLLECTION • READY-TO-WEAR');
-            HeroSetting::set('hero_title', "Accra's Premier Destination for *Curve-Flattering* Luxury");
-            HeroSetting::set('hero_subtitle', 'Celebrating every curve with sculpted corporate wear, radiant evening silhouettes, luxury party dresses, and signature essentials.');
-            HeroSetting::set('hero_video_url', 'https://assets.mixkit.co/videos/preview/mixkit-fashion-model-in-a-photoshoot-wearing-a-red-dress-34440-large.mp4');
-            HeroSetting::set('hero_video_title', 'Curves & Tees • Runway Lookbook');
-            HeroSetting::set('hero_video_caption', 'Editorial highlights from our latest Accra ready-to-wear showroom release.');
-            HeroSetting::set('hero_mode', 'both');
+            HeroSetting::set('hero_badge', 'LUXURY BOUTIQUE, MADINA');
+            HeroSetting::set('hero_title', 'Quality *every time*');
+            HeroSetting::set('hero_subtitle', 'Dresses, sets and jumpsuits from Madina.');
+            HeroSetting::set('hero_video_url', '');
+            HeroSetting::set('hero_video_title', 'Curves and Tees • Madina Boutique');
+            HeroSetting::set('hero_video_caption', 'Quality dresses, sets and jumpsuits from Madina, Accra.');
+            HeroSetting::set('hero_mode', 'slides');
         }
 
-        // Default Editorial Slides
         $slides = [
             [
-                'title' => 'The Accra Luxury Silhouette',
-                'subtitle' => 'Sculpted tailoring crafted for confident everyday elegance.',
-                'tag' => 'EDITORIAL • SS26',
+                'title' => 'Quality *every time*',
+                'subtitle' => 'Dresses, sets and jumpsuits from Madina.',
+                'tag' => 'LUXURY BOUTIQUE, MADINA',
                 'media_type' => 'image',
-                'image_path' => 'products/cream-ruched-hourglass-midi-dress/model.jpg',
-                'button_text' => 'Explore Collections',
-                'button_link' => '#catalog',
+                'image_path' => '/images/editorial/9.jpg',
+                'button_text' => 'Shop dresses',
+                'button_link' => '/shop',
                 'sort_order' => 1,
                 'is_active' => true,
             ],
             [
-                'title' => 'Sensational Evening Gala',
-                'subtitle' => 'Floor-sweeping contours and refined party statements.',
-                'tag' => 'EVENING DRESSES',
+                'title' => 'Ruffles in white',
+                'subtitle' => 'Shirt dresses and tiered minis.',
+                'tag' => 'WHITE COLLECTION',
                 'media_type' => 'image',
-                'image_path' => 'products/sapphire-blue-halter-evening-gown/model.jpg',
-                'button_text' => 'Shop Evening Gowns',
-                'button_link' => '#catalog',
+                'image_path' => '/images/editorial/8.jpg',
+                'button_text' => 'Shop whites',
+                'button_link' => '/shop?q=white',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
             [
-                'title' => 'Signature Corporate Elegance',
-                'subtitle' => 'Executive power blazers and chic two-piece coordination.',
-                'tag' => 'CORPORATE EDIT',
+                'title' => 'Delivered worldwide',
+                'subtitle' => 'Visit us in Madina or order on WhatsApp.',
+                'tag' => 'MADINA, ACCRA',
                 'media_type' => 'image',
-                'image_path' => 'products/camel-tailored-belted-midi-dress/model.jpg',
-                'button_text' => 'View Corporate Wear',
-                'button_link' => '#catalog',
+                'image_path' => '/images/editorial/7.jpg',
+                'button_text' => 'Find us',
+                'button_link' => '/contact',
                 'sort_order' => 3,
-                'is_active' => true,
-            ],
-            [
-                'title' => 'Casuals & Essential Luxe',
-                'subtitle' => 'Effortless daytime chic sculpted with comfort in mind.',
-                'tag' => 'NEW CASUALS',
-                'media_type' => 'image',
-                'image_path' => 'products/mustard-glow-ribbed-plisse-set/model.jpg',
-                'button_text' => 'Browse Catalog',
-                'button_link' => '#catalog',
-                'sort_order' => 4,
                 'is_active' => true,
             ],
         ];
@@ -79,7 +63,6 @@ class HeroSlideSeeder extends Seeder
             );
         }
 
-        // Clean up any legacy unsplash slides
         HeroSlide::where('image_path', 'like', '%unsplash.com%')->delete();
     }
 }
