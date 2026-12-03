@@ -95,15 +95,15 @@
                             </div>
                         </div>
                     </td>
-                    <td>${formatMoney(item.price)}</td>
-                    <td>
+                    <td data-label="Price">${formatMoney(item.price)}</td>
+                    <td data-label="Quantity">
                         <div class="wg-quantity sm">
                             <button type="button" onclick="changeCartQty(${i}, -1)" aria-label="Decrease">−</button>
                             <input value="${item.quantity}" readonly aria-label="Quantity">
                             <button type="button" onclick="changeCartQty(${i}, 1)" aria-label="Increase">+</button>
                         </div>
                     </td>
-                    <td style="font-weight:700;color:var(--primary);">${formatMoney(item.price * item.quantity)}</td>
+                    <td data-label="Total" style="font-weight:700;color:var(--primary);">${formatMoney(item.price * item.quantity)}</td>
                 </tr>
             `).join('');
 

@@ -246,7 +246,7 @@
                     <img src="{{ $primaryImg }}" alt="{{ $product->name }}">
                 </div>
                 <div class="t">
-                    <div style="font-weight:600;">{{ $product->name }}</div>
+                    <div class="sticky-prod-name">{{ $product->name }}</div>
                     <div class="text-primary" style="font-weight:700;">
                         {{ $unitPrice > 0 ? 'GH₵ ' . number_format($unitPrice, 2) : 'Price on WhatsApp' }}
                     </div>
@@ -416,7 +416,9 @@
         const sticky = document.getElementById('stickyAtc');
         if (sticky && buyNow && 'IntersectionObserver' in window) {
             new IntersectionObserver(([en]) => {
-                sticky.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0);
+                const show = !en.isIntersecting && en.boundingClientRect.top < 0;
+                sticky.classList.toggle('show', show);
+                document.body.classList.toggle('has-sticky-atc', show);
             }).observe(buyNow);
         }
 

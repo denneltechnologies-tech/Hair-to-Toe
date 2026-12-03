@@ -154,7 +154,7 @@
 
     <!-- Tabbed Arrivals & Featured Styles -->
     @if($allProducts->isNotEmpty())
-        <section class="flat-spacing" style="padding-top:90px">
+        <section class="arrivals-section">
             <div class="container">
                 <div class="widget-tab-3 wow" role="tablist">
                     <button type="button" class="active" data-tab="new" role="tab">New arrivals</button>

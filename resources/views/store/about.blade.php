@@ -5,13 +5,11 @@
 @section('active_nav', 'about')
 
 @section('content')
-    <section class="tf-slideshow" style="height:580px">
-        <div class="slide active" style="grid-template-columns:1fr;background:none">
-            <div class="ph i10" style="position:absolute;inset:0"></div>
-            <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.15));z-index:1;"></div>
-            <div class="box-content" style="position:relative;z-index:2;max-width:760px">
-                <h1 class="heading fade-item fade-item-1" style="color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.45)">Quality, from Madina</h1>
-            </div>
+    <section class="about-hero">
+        <div class="ph i10 about-hero-bg"></div>
+        <div class="about-hero-scrim"></div>
+        <div class="about-hero-content">
+            <h1 class="heading">Quality, from Madina</h1>
         </div>
     </section>
 

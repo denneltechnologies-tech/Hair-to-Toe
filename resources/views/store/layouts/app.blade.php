@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title', 'Curves & Tees | Luxury Boutique, Madina, Accra')</title>
     <meta name="description" content="Quality dresses, sets and jumpsuits from Curves & Tees luxury boutique, Madina, Accra. Delivery worldwide. Exchange within 48 hours. WhatsApp 057 103 8444.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Cormorant:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/boutique.css') }}?v=20261203">
+    <link rel="stylesheet" href="{{ asset('css/boutique.css') }}?v=20261203_r2">
 
     @stack('styles')
 </head>
@@ -259,7 +259,7 @@
     <!-- WhatsApp Stylist & Lead Capture Modal -->
     <div class="modal" id="whatsappLeadModal" role="dialog" aria-modal="true" aria-label="Order on WhatsApp">
         <div class="modal-bg" onclick="closeWhatsAppModal()"></div>
-        <div class="modal-content sm" style="padding:32px;">
+        <div class="modal-content sm modal-pad">
             <button type="button" class="icon-close" onclick="closeWhatsAppModal()" aria-label="Close">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>

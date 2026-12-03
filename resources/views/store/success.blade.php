@@ -15,24 +15,24 @@
         </div>
     </div>
 
-    <section class="container" style="max-width:860px;padding:60px var(--pad-x) 90px;">
-        <div style="background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:36px;text-align:center;margin-bottom:36px;">
+    <section class="container" style="max-width:860px;padding:clamp(36px, 5.5vw, 60px) var(--pad-x) clamp(56px, 7vw, 90px);">
+        <div class="success-hero-box">
             <div style="display:inline-block;background:var(--main);color:#fff;padding:5px 16px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;">
                 ORDER #{{ $order->order_number }}
             </div>
-            <h3 class="serif" style="font-size:32px;margin-bottom:10px;">Confirm Instantly on WhatsApp</h3>
+            <h3 class="serif" style="font-size:clamp(24px, 3vw, 32px);line-height:1.2;margin-bottom:10px;">Confirm Instantly on WhatsApp</h3>
             <p class="text-2" style="max-width:520px;margin:0 auto 22px;">
                 Tap below to open your order summary in WhatsApp (<strong>057 103 8444</strong>) so our Madina boutique team can confirm delivery fee and dispatch immediately.
             </p>
-            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="tf-btn" style="background:#25D366;color:#fff;border-color:#25D366;padding:15px 32px;font-size:15px;font-weight:700;">
+            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="tf-btn" style="background:#25D366;color:#fff;border-color:#25D366;padding:15px 28px;font-size:15px;font-weight:700;">
                 Open Order in WhatsApp →
             </a>
         </div>
 
-        <div style="border:1px solid var(--line);border-radius:8px;padding:32px;background:#fff;">
-            <h4 class="serif" style="font-size:26px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);">Order Summary</h4>
+        <div class="success-summary-box">
+            <h4 class="serif" style="font-size:clamp(22px, 2.5vw, 26px);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);">Order Summary</h4>
             @foreach($order->items as $item)
-                <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f5f0ef;">
+                <div class="success-line">
                     <div>
                         <strong>{{ $item->product_name }}</strong>
                         @if($item->size)
@@ -40,7 +40,7 @@
                         @endif
                         <span class="text-2" style="font-size:13px;"> × {{ $item->quantity }}</span>
                     </div>
-                    <div style="font-weight:600;">GH₵ {{ number_format((float) $item->total, 2) }}</div>
+                    <div style="font-weight:600;white-space:nowrap;">GH₵ {{ number_format((float) $item->total, 2) }}</div>
                 </div>
             @endforeach
 
