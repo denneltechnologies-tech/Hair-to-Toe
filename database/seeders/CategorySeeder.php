@@ -26,13 +26,16 @@ class CategorySeeder extends Seeder
         ];
 
         foreach ($categories as $name => $image) {
-            Category::updateOrCreate(
+            $cat = Category::firstOrCreate(
                 ['name' => $name],
                 [
                     'image' => $image,
                     'status' => Category::STATUS_ACTIVE,
                 ]
             );
+            if (!$cat->image) {
+                $cat->update(['image' => $image]);
+            }
         }
 
         // Assign images and deactivate redundant duplicate categories so only the 12 Curated Collections show on the storefront

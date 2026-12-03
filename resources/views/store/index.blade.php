@@ -107,7 +107,7 @@
                         <div class="collection-item-circle">
                             <a class="collection-image" href="{{ route('store.shop', ['category' => $cat->id]) }}">
                                 <div class="ph has-media">
-                                    <img src="{{ $catImg }}?v=20261203" alt="{{ $cat->name }}" loading="lazy" decoding="async" onerror="this.src='{{ asset('images/editorial/' . (($k % 11) + 1) . '.jpg') }}'">
+                                    <img src="{{ $catImg }}?v=20261203_s3" alt="{{ $cat->name }}" loading="lazy" decoding="async" onerror="this.src='{{ asset('images/editorial/' . (($k % 11) + 1) . '.jpg') }}'">
                                 </div>
                             </a>
                             <div class="collection-content">
@@ -128,14 +128,16 @@
         <h3 class="section-title-center wow">Quality you can feel</h3>
         <p class="lede">Dresses, sets and jumpsuits from the Madina boutique. Pick a piece and WhatsApp to order.</p>
 
-        @if($chipCategories->isNotEmpty())
-            <div class="chips" id="fChips">
-                <button type="button" data-f="all" class="active">Everything</button>
-                @foreach($chipCategories as $chipCat)
-                    <button type="button" data-f="{{ \Illuminate\Support\Str::slug($chipCat->name) }}">{{ $chipCat->name }}</button>
-                @endforeach
-            </div>
-        @endif
+        <div class="chips" id="fChips">
+            <button type="button" data-f="all" class="active">Everything</button>
+            <button type="button" data-tag="white">Whites</button>
+            <button type="button" data-tag="bright">Brights</button>
+            <button type="button" data-tag="print">Prints</button>
+            <button type="button" data-tag="ruffle">Ruffles</button>
+            @foreach($chipCategories as $chipCat)
+                <button type="button" data-f="{{ \Illuminate\Support\Str::slug($chipCat->name) }}">{{ $chipCat->name }}</button>
+            @endforeach
+        </div>
 
         @if($allProducts->isEmpty())
             <div class="empty-state">
@@ -144,7 +146,7 @@
         @else
             <div class="grid-layout" id="fGrid">
                 @foreach($allProducts as $idx => $product)
-                    <div class="f-item {{ $idx >= 8 ? 'is-hidden' : '' }}" data-item-cat="{{ $product->category ? \Illuminate\Support\Str::slug($product->category->name) : 'collection' }}">
+                    <div class="f-item {{ $idx >= 8 ? 'is-hidden' : '' }}" data-item-cat="{{ $product->category ? \Illuminate\Support\Str::slug($product->category->name) : 'collection' }}" data-item-title="{{ strtolower($product->name) }}" data-item-text="{{ strtolower($product->name . ' ' . ($product->description ?? '')) }}">
                         @include('store.partials.product-card', ['product' => $product])
                     </div>
                 @endforeach
@@ -158,7 +160,7 @@
             <div class="container">
                 <div class="widget-tab-3 wow" role="tablist">
                     <button type="button" class="active" data-tab="new" role="tab">New arrivals</button>
-                    <button type="button" data-tab="best" role="tab">Styles we love</button>
+                    <button type="button" data-tab="best" role="tab">Ruffles we love</button>
                 </div>
 
                 <div class="grid-layout" id="tabGrid">
@@ -215,18 +217,36 @@
             nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
         }
 
-        /* 3. "Quality you can feel" Filter Chips */
+        /* 3. "Quality you can feel" Filter Chips (supports style tags & categories) */
         const fChips = document.getElementById('fChips');
         const fItems = [...document.querySelectorAll('#fGrid .f-item')];
         if (fChips && fItems.length) {
+            const tagKeywords = {
+                white: ['white', 'ivory', 'cream'],
+                bright: ['bright', 'yellow', 'red', 'scarlet', 'crimson', 'emerald', 'cobalt', 'sapphire', 'teal', 'green', 'rainbow', 'mustard'],
+                print: ['print', 'chevron', 'polka', 'stripe', 'botanical', 'floral'],
+                ruffle: ['ruffle', 'flounce', 'tiered', 'hanky', 'ruched']
+            };
             fChips.addEventListener('click', (e) => {
-                const b = e.target.closest('button[data-f]');
+                const b = e.target.closest('button');
                 if (!b) return;
                 fChips.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
                 const f = b.dataset.f;
+                const tag = b.dataset.tag;
                 let shown = 0;
                 fItems.forEach(item => {
-                    const match = f === 'all' || item.dataset.itemCat === f;
+                    let match = false;
+                    if (f === 'all') {
+                        match = true;
+                    } else if (tag === 'white') {
+                        const ttl = item.dataset.itemTitle || '';
+                        match = tagKeywords.white.some(kw => ttl.includes(kw));
+                    } else if (tag && tagKeywords[tag]) {
+                        const txt = item.dataset.itemText || '';
+                        match = tagKeywords[tag].some(kw => txt.includes(kw));
+                    } else if (f) {
+                        match = item.dataset.itemCat === f;
+                    }
                     const visible = match && shown < 8;
                     item.classList.toggle('is-hidden', !visible);
                     if (visible) shown++;

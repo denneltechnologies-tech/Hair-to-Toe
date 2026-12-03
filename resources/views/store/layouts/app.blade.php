@@ -7,6 +7,13 @@
     <meta name="description" content="Quality dresses, sets and jumpsuits from Curves & Tees luxury boutique, Madina, Accra. Delivery worldwide. Exchange within 48 hours. WhatsApp 057 103 8444.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#7a0f1f">
+    <meta property="og:title" content="@yield('title', 'Curves & Tees | Luxury Boutique, Madina, Accra')">
+    <meta property="og:description" content="Quality dresses, sets and jumpsuits from Curves & Tees luxury boutique, Madina, Accra. Delivery worldwide. Exchange within 48 hours. WhatsApp 057 103 8444.">
+    <meta property="og:image" content="{{ asset('images/editorial/og.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="{{ asset('images/curves-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

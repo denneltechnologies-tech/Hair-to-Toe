@@ -17,6 +17,9 @@ class ProductSeeder extends Seeder
         $sets = Category::where('name', 'Two Piece Sets')->first();
         $casuals = Category::where('name', 'Casuals')->first();
 
+        $tops = Category::where('name', 'Tops, Shirts & Tees')->first();
+        $denim = Category::where('name', 'Denim')->first();
+
         $products = [
             [
                 'category_id' => $sets?->id,
@@ -324,11 +327,191 @@ class ProductSeeder extends Seeder
             ],
         ];
 
-        foreach ($products as $item) {
-            Product::updateOrCreate(
+        $baseTime = now()->subHours(2);
+        foreach ($products as $idx => $item) {
+            $prod = Product::firstOrCreate(
                 ['name' => $item['name']],
                 $item
             );
+            if ($prod->wasRecentlyCreated) {
+                $prod->timestamps = false;
+                $prod->created_at = $baseTime->copy()->addSeconds($idx);
+                $prod->updated_at = $baseTime->copy()->addSeconds($idx);
+                $prod->save();
+            }
+        }
+
+        // Authentic Madina Boutique Showroom Pieces (from curves-and-tees.pages.dev)
+        $showroomPieces = [
+            [
+                'category_id' => $party?->id,
+                'name' => 'Yellow Organza Ruffle Dress',
+                'description' => 'Yellow organza wrap dress with a tie waist and ruffle tiers.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/yellow-organza-ruffle-dress/model.jpg',
+                'gallery' => [
+                    'model' => 'products/yellow-organza-ruffle-dress/model.jpg',
+                    'original' => 'products/yellow-organza-ruffle-dress/original.jpg',
+                ],
+                'is_featured' => true,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $evening?->id,
+                'name' => 'Red Corset Hanky Hem Dress',
+                'description' => 'Red corset dress with a layered handkerchief hem.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/red-corset-hanky-hem-dress/model.jpg',
+                'gallery' => [
+                    'model' => 'products/red-corset-hanky-hem-dress/model.jpg',
+                    'original' => 'products/red-corset-hanky-hem-dress/original.jpg',
+                ],
+                'is_featured' => true,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $luxury?->id,
+                'name' => 'White Ruffle Tiered Mini',
+                'description' => 'White long-sleeve mini with layered ruffle tiers.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/white-ruffle-tiered-mini/model.jpg',
+                'gallery' => [
+                    'model' => 'products/white-ruffle-tiered-mini/model.jpg',
+                    'original' => 'products/white-ruffle-tiered-mini/original.jpg',
+                ],
+                'is_featured' => true,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $corporate?->id,
+                'name' => 'White Ruffle Shirt Dress',
+                'description' => 'White shirt dress with a tie waist and a ruffle skirt.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/white-ruffle-shirt-dress/model.jpg',
+                'gallery' => [
+                    'model' => 'products/white-ruffle-shirt-dress/model.jpg',
+                    'original' => 'products/white-ruffle-shirt-dress/original.jpg',
+                ],
+                'is_featured' => true,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $casuals?->id,
+                'name' => 'Orange Chevron Maxi',
+                'description' => 'Orange and white chevron print maxi with a wrap waist.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20, UK 22',
+                'image' => 'products/orange-chevron-maxi/model.jpg',
+                'gallery' => [
+                    'model' => 'products/orange-chevron-maxi/model.jpg',
+                    'original' => 'products/orange-chevron-maxi/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $party?->id,
+                'name' => 'Pink Polka Dot Midi',
+                'description' => 'Pink polka dot midi with a shirred bodice and a full skirt.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/pink-polka-dot-midi/model.jpg',
+                'gallery' => [
+                    'model' => 'products/pink-polka-dot-midi/model.jpg',
+                    'original' => 'products/pink-polka-dot-midi/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $tops?->id ?? $corporate?->id,
+                'name' => 'Rainbow Stripe Shirt Dress',
+                'description' => 'Multicolour stripe button-front shirt dress.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/rainbow-stripe-shirt-dress/model.jpg',
+                'gallery' => [
+                    'model' => 'products/rainbow-stripe-shirt-dress/model.jpg',
+                    'original' => 'products/rainbow-stripe-shirt-dress/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $luxury?->id,
+                'name' => 'Lilac and White Sheer Dresses',
+                'description' => 'Sheer gathered dresses in lilac and white.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/lilac-and-white-sheer-dresses/model.jpg',
+                'gallery' => [
+                    'model' => 'products/lilac-and-white-sheer-dresses/model.jpg',
+                    'original' => 'products/lilac-and-white-sheer-dresses/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $sets?->id,
+                'name' => 'Teal Peplum Top and Maxi Skirt',
+                'description' => 'Teal satin peplum top with a matching maxi skirt.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20, UK 22',
+                'image' => 'products/teal-peplum-top-and-maxi-skirt/model.jpg',
+                'gallery' => [
+                    'model' => 'products/teal-peplum-top-and-maxi-skirt/model.jpg',
+                    'original' => 'products/teal-peplum-top-and-maxi-skirt/original.jpg',
+                ],
+                'is_featured' => true,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $sets?->id,
+                'name' => 'Stripe Wide Leg Jumpsuit',
+                'description' => 'Red, pink and white stripe wide leg jumpsuit.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/stripe-wide-leg-jumpsuit/model.jpg',
+                'gallery' => [
+                    'model' => 'products/stripe-wide-leg-jumpsuit/model.jpg',
+                    'original' => 'products/stripe-wide-leg-jumpsuit/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+            [
+                'category_id' => $denim?->id ?? $sets?->id,
+                'name' => 'Green Jacket and Jeans Look',
+                'description' => 'Green and yellow jacket over a yellow top, styled with dark jeans.',
+                'price' => 0.00,
+                'sizes' => 'Ask for your size, UK 10, UK 12, UK 14, UK 16, UK 18, UK 20',
+                'image' => 'products/green-jacket-and-jeans-look/model.jpg',
+                'gallery' => [
+                    'model' => 'products/green-jacket-and-jeans-look/model.jpg',
+                    'original' => 'products/green-jacket-and-jeans-look/original.jpg',
+                ],
+                'is_featured' => false,
+                'status' => Product::STATUS_ACTIVE,
+            ],
+        ];
+
+        $totalShowroom = count($showroomPieces);
+        foreach ($showroomPieces as $i => $piece) {
+            $prod = Product::firstOrCreate(
+                ['name' => $piece['name']],
+                $piece
+            );
+            if ($prod->wasRecentlyCreated) {
+                $prod->timestamps = false;
+                $ts = now()->addSeconds($totalShowroom - $i);
+                $prod->created_at = $ts;
+                $prod->updated_at = $ts;
+                $prod->save();
+            }
         }
 
         // Clean up obsolete placeholder/unsplash demo products
