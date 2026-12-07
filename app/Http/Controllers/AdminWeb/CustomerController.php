@@ -116,16 +116,16 @@ class CustomerController extends Controller
             }
             $customer->save();
 
-            $flashMessage = "Existing customer {$customer->name} updated successfully in Curves & Tees system!";
+            $flashMessage = "Existing customer {$customer->name} updated successfully in Hair To Toe system!";
         } else {
             $slug = Str::slug($validated['name'], '_') ?: 'customer';
             $uniqueSuffix = substr($cleanPhone, -4) ?: Str::random(4);
             $email = !empty($validated['email'])
                 ? $validated['email']
-                : ('customer_' . $slug . '_' . $uniqueSuffix . '@curvesandtees.com');
+                : ('customer_' . $slug . '_' . $uniqueSuffix . '@hairtotoegh.com');
 
             if (User::where('email', $email)->exists()) {
-                $email = 'customer_' . Str::random(8) . '@curvesandtees.com';
+                $email = 'customer_' . Str::random(8) . '@hairtotoegh.com';
             }
 
             $customer = User::create([
@@ -141,7 +141,7 @@ class CustomerController extends Controller
                 'notes' => $validated['notes'] ?? null,
             ]);
 
-            $flashMessage = "Customer {$customer->name} successfully registered in Curves & Tees system!";
+            $flashMessage = "Customer {$customer->name} successfully registered in Hair To Toe system!";
         }
 
         // Also record a lead / marketing touchpoint so campaigns include them immediately

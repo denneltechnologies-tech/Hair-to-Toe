@@ -22,7 +22,7 @@
             </div>
             <div class="stat-value" style="color: #059669;">{{ number_format($metrics['active']) }}</div>
             <div class="stat-meta" style="color: #64748b;">
-                In good standing with Curves & Tees
+                In good standing with Hair To Toe
             </div>
         </div>
 
@@ -127,7 +127,7 @@
                                                 $cleanPh = '233' . substr($cleanPh, 1);
                                             }
                                         @endphp
-                                        <a href="https://wa.me/{{ $cleanPh }}?text={{ urlencode('Hello ' . $customer->name . '! This is Curves & Tees boutique stylist.') }}" target="_blank" class="btn btn-sm" style="padding:3px 8px; font-size:11px; background:#dcfce7; color:#15803d; border:1px solid #86efac; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:4px;" title="Chat with {{ $customer->name }} on WhatsApp">
+                                        <a href="https://wa.me/{{ $cleanPh }}?text={{ urlencode('Hello ' . $customer->name . '! This is Hair To Toe boutique stylist.') }}" target="_blank" class="btn btn-sm" style="padding:3px 8px; font-size:11px; background:#dcfce7; color:#15803d; border:1px solid #86efac; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:4px;" title="Chat with {{ $customer->name }} on WhatsApp">
                                             <span>💬</span> WhatsApp
                                         </a>
                                     @endif
@@ -181,7 +181,7 @@
             <div style="padding:18px 24px; border-bottom:1px solid rgba(197, 139, 43, 0.25); display:flex; justify-content:space-between; align-items:center; background:#181513; color:#fff; border-radius:16px 16px 0 0;">
                 <div style="display:flex; align-items:center; gap:12px;">
                     <div style="background:#fff; padding:6px 10px; border-radius:8px; display:inline-flex; align-items:center;">
-                        <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height:22px; object-fit:contain;">
+                        <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height:22px; object-fit:contain;">
                     </div>
                     <div>
                         <h3 style="font-size:16px; font-weight:800; margin:0; letter-spacing:-0.3px; color:#fff;">Save Customer Directly</h3>
@@ -231,7 +231,7 @@
                         <select name="source" style="width:100%; padding:9px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:13.5px; background:#fff;">
                             <option value="In-Store Walk-in / Showroom">In-Store Walk-in / Showroom (Madina)</option>
                             <option value="Phone Call / Direct Inquiry">Phone Call / Direct Inquiry</option>
-                            <option value="Instagram DM (@curves_and_tees)">Instagram DM (@curves_and_tees)</option>
+                            <option value="Instagram DM (@hairtotoegh)">Instagram DM (@hairtotoegh)</option>
                             <option value="WhatsApp Direct Chat">WhatsApp Direct Chat</option>
                             <option value="VIP Client Referral">VIP Client Referral</option>
                             <option value="Pop-up / Fashion Event">Pop-up / Fashion Event</option>

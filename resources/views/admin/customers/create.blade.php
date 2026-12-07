@@ -8,7 +8,7 @@
                 <a href="{{ route('admin.customers.index') }}" style="color: #c58b2b; text-decoration: none; font-size: 13.5px; font-weight: 700;">← Back to Customer Directory</a>
                 <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
                     <div style="background: #ffffff; padding: 4px 10px; border-radius: 8px; border: 1.5px solid rgba(197, 139, 43, 0.4); display: inline-flex; align-items: center;">
-                        <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height: 24px; object-fit: contain;">
+                        <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
                     </div>
                     <h2 style="font-size: 22px; font-weight: 800; color: #181513; margin: 0;">Register Customer Directly</h2>
                 </div>
@@ -59,7 +59,7 @@
                         <select name="source" style="width: 100%; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 14px; background: #fff;">
                             <option value="In-Store Walk-in / Showroom">In-Store Walk-in / Showroom (Madina Estate)</option>
                             <option value="Phone Call / Direct Inquiry">Phone Call / Direct Inquiry</option>
-                            <option value="Instagram DM (@curves_and_tees)">Instagram DM (@curves_and_tees)</option>
+                            <option value="Instagram DM (@hairtotoegh)">Instagram DM (@hairtotoegh)</option>
                             <option value="WhatsApp Direct Chat">WhatsApp Direct Chat</option>
                             <option value="VIP Referral">VIP Client Referral</option>
                             <option value="Pop-up / Fashion Event">Pop-up / Fashion Event</option>

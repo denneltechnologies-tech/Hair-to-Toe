@@ -1,24 +1,24 @@
 /* =========================================================================
-   Curves and Tees — Luxury Boutique Storefront Design System
-   Faithful replica of https://curves-and-tees.pages.dev/
+   Hair To Toe Beauty Palace — Luxury Wig & Beauty Storefront Design System
+   Emerald Green (#0F6B4E) & Magenta Rose (#C82368) Brand Palette
    Fully responsive across 320px phones, tablets, laptops & ultra-wide 4K
    ========================================================================= */
 
 :root {
-  --main: #7a0f1f;
+  --main: #0F6B4E;
   --white: #ffffff;
-  --primary: #c2263c;
-  --announce: #7a0f1f;
-  --sale: #c2263c;
-  --text-2: #545454;
-  --text-3: #909090;
-  --line: #EBEBEB;
-  --line-2: #ECECEC;
-  --grey: #F2F2F2;
-  --footer: #fdfafa;
-  --cream: #fcf8f7;
-  --hero: #f5e4e4;
-  --success: #3DAB25;
+  --primary: #C82368;
+  --announce: #0B553E;
+  --sale: #C82368;
+  --text-2: #4A5550;
+  --text-3: #86948E;
+  --line: #E5ECE8;
+  --line-2: #EBF1EE;
+  --grey: #F2F6F4;
+  --footer: #F6FBF9;
+  --cream: #F9FDFB;
+  --hero: #EAF5F0;
+  --success: #0F6B4E;
 
   --font: "Lato", "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Cormorant", Georgia, serif;

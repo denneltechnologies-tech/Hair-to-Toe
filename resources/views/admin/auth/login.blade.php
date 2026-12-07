@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curves & Tees Admin Login</title>
+    <title>Hair To Toe Admin Login</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -67,7 +67,7 @@
     <div class="blob blob-b"></div>
     <div class="login-card">
         <div class="logo-wrap">
-            <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees Logo">
+            <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe Logo">
         </div>
         <div class="portal-title">
             <h2>Boutique Administration</h2>
@@ -84,7 +84,7 @@
             @csrf
             <div class="form-group">
                 <label for="email">Admin Email Address</label>
-                <input type="email" name="email" id="email" value="{{ old('email', 'admin@curvesandtees.com') }}" required autofocus placeholder="admin@curvesandtees.com">
+                <input type="email" name="email" id="email" value="{{ old('email', 'admin@hairtotoegh.com') }}" required autofocus placeholder="admin@hairtotoegh.com">
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
@@ -98,10 +98,10 @@
             <button type="submit" class="btn">Sign In to Dashboard</button>
         </form>
         <div style="margin-top: 14px; background: #fdf8ee; border: 1px solid #f6deb3; border-radius: 8px; padding: 8px 12px; font-size: 11.5px; color: #9c6c1b; text-align: center;">
-            <strong>Sign-in handles:</strong> <code>admin@curvesandtees.com</code> or <code>otooaggreydennis@gmail.com</code>
+            <strong>Sign-in handles:</strong> <code>admin@hairtotoegh.com</code> or <code>otooaggreydennis@gmail.com</code>
         </div>
         <a href="{{ route('store.index') }}" class="back-to-store">← Return to Online Store</a>
-        <div class="foot">Curves & Tees Ghana • Madina Estate, Accra</div>
+        <div class="foot">Hair To Toe Ghana • Madina Estate, Accra</div>
     </div>
 
     <script>

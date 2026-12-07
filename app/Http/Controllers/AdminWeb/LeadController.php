@@ -56,7 +56,7 @@ class LeadController extends Controller
      */
     public function exportCsv(Request $request): StreamedResponse
     {
-        $fileName = 'curves_and_tees_customer_leads_' . now()->format('Y-m-d_His') . '.csv';
+        $fileName = 'hair_to_toe_customer_leads_' . now()->format('Y-m-d_His') . '.csv';
 
         $leads = CustomerLead::latest()->get();
 

@@ -146,7 +146,7 @@ class User extends Authenticatable
         if (str_starts_with($phone, '0') && strlen($phone) === 10) {
             $phone = '233' . substr($phone, 1);
         }
-        $greeting = urlencode("Hello " . ($this->name ?: 'valued customer') . "! This is Curves & Tees boutique stylist. How may we assist you today?");
+        $greeting = urlencode("Hello " . ($this->name ?: 'valued customer') . "! This is Hair To Toe boutique stylist. How may we assist you today?");
         return "https://wa.me/{$phone}?text={$greeting}";
     }
 }

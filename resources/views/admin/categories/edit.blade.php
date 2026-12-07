@@ -64,7 +64,7 @@
                 <div class="form-group" style="margin-bottom: 0;">
                     <label style="font-weight: 600; font-size: 13px;">Upload New Picture (JPG, PNG, WebP — Max 10MB)</label>
                     <input type="file" name="image" accept="image/*">
-                    <div class="hint">Recommended size: Portrait ratio (approx 800 x 1200 px). Photos of authentic Curves & Tees outfits look best!</div>
+                    <div class="hint">Recommended size: Portrait ratio (approx 800 x 1200 px). Photos of authentic Hair To Toe outfits look best!</div>
                 </div>
             </div>
 

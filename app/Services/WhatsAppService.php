@@ -7,14 +7,14 @@ use App\Models\Order;
 class WhatsAppService
 {
     /**
-     * Curves & Tees official store WhatsApp number.
-     * International format without '+' (233571038444).
+     * Hair To Toe official store WhatsApp number.
+     * International format without '+' (233558420080).
      */
     protected string $phone;
 
     public function __construct()
     {
-        $this->phone = config('services.whatsapp.store_phone', '233571038444');
+        $this->phone = config('services.whatsapp.store_phone', '233558420080');
     }
 
     /**
@@ -25,7 +25,7 @@ class WhatsAppService
         $delivery = $order->deliveryInformation;
 
         $lines = [];
-        $lines[] = "✨ *NEW ORDER — CURVES & TEES* ✨";
+        $lines[] = "✨ *NEW ORDER — Hair To Toe* ✨";
         $lines[] = "Order Ref: *#{$order->order_number}*";
         $lines[] = "Date: " . $order->created_at->format('d M Y, h:i A');
         $lines[] = "--------------------------------";
@@ -77,7 +77,7 @@ class WhatsAppService
      */
     public function getProductInquiryUrl(string $productName, ?string $size = null): string
     {
-        $text = "Hello Curves & Tees! 💖 I am interested in ordering the *{$productName}*";
+        $text = "Hello Hair To Toe! 💖 I am interested in ordering the *{$productName}*";
         if ($size) {
             $text .= " in size *{$size}*";
         }

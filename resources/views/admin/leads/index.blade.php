@@ -66,15 +66,15 @@
         <div id="templatesBox" class="hidden" style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
             <div style="background:#fff; padding:16px; border-radius:12px; border:1px solid #e5e7eb;">
                 <strong style="display:block; margin-bottom:8px; font-size:13px; color:#181513;">1. New Arrivals / Flash Sale</strong>
-                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Hello Gorgeous! 💖 Curves & Tees just dropped new luxury arrivals in Madina! Flattering fits in UK 10 to 22. Tap here to view the new collection: http://127.0.0.1:8000</textarea>
+                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Hello Gorgeous! 💖 Hair To Toe just dropped new luxury arrivals in Madina! Flattering fits in UK 10 to 22. Tap here to view the new collection: http://127.0.0.1:8000</textarea>
             </div>
             <div style="background:#fff; padding:16px; border-radius:12px; border:1px solid #e5e7eb;">
                 <strong style="display:block; margin-bottom:8px; font-size:13px; color:#181513;">2. Abandoned Bag / Outfit Hold</strong>
-                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Hey sis! 💕 We noticed you saved an outfit at Curves & Tees. We are reserving your size for the next 24 hours. Would you like us to dispatch your delivery today?</textarea>
+                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Hey sis! 💕 We noticed you saved an outfit at Hair To Toe. We are reserving your size for the next 24 hours. Would you like us to dispatch your delivery today?</textarea>
             </div>
             <div style="background:#fff; padding:16px; border-radius:12px; border:1px solid #e5e7eb;">
                 <strong style="display:block; margin-bottom:8px; font-size:13px; color:#181513;">3. Weekend VIP Special</strong>
-                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Curves & Tees VIP Alert! ✨ Enjoy free Accra delivery on all orders this weekend when you shop via WhatsApp hotline +233571038444. Check catalog: http://127.0.0.1:8000</textarea>
+                <textarea readonly style="width:100%; height:90px; font-size:12px; padding:8px; border:1px solid #ddd; border-radius:8px; resize:none;">Hair To Toe VIP Alert! ✨ Enjoy free Accra delivery on all orders this weekend when you shop via WhatsApp hotline +233558420080. Check catalog: http://127.0.0.1:8000</textarea>
             </div>
         </div>
     </div>
@@ -242,7 +242,7 @@
             <div style="padding:18px 22px; border-bottom:1px solid rgba(197, 139, 43, 0.25); display:flex; justify-content:space-between; align-items:center; background:#181513; color:#fff; border-radius:16px 16px 0 0;">
                 <div style="display:flex; align-items:center; gap:12px;">
                     <div style="background:#fff; padding:6px 10px; border-radius:8px; display:inline-flex; align-items:center;">
-                        <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height:22px; object-fit:contain;">
+                        <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height:22px; object-fit:contain;">
                     </div>
                     <div>
                         <h3 id="modalClientName" style="font-size:16px; font-weight:800; margin:0; letter-spacing:-0.3px; color:#fff;">Client Inquiry Details</h3>

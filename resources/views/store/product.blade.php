@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', $product->name . ' — Curves & Tees')
+@section('title', $product->name . ' — Hair To Toe Beauty Palace')
 @section('active_nav', 'shop')
 
 @section('content')
@@ -20,7 +20,7 @@
             $mediaItems[] = [
                 'type' => 'image',
                 'key' => 'model',
-                'label' => '👗 On Model 1',
+                'label' => '✨ Unit View',
                 'url' => $product->image_url ?: asset('images/editorial/9.jpg'),
                 'contain' => false,
             ];
@@ -35,8 +35,8 @@
             ];
         }
 
-        $sizes = $product->sizes_list ?: ['UK 12', 'UK 14', 'UK 16', 'UK 18'];
-        $firstSize = $sizes[0] ?? 'UK 14';
+        $sizes = $product->sizes_list ?: ['14"', '16"', '18"', '20"'];
+        $firstSize = $sizes[0] ?? '18"';
         $primaryImg = $mediaItems[0]['url'];
         $unitPrice = (float) $product->price;
     @endphp
@@ -196,13 +196,13 @@
             </div>
             <div class="widget-content-tab">
                 <div class="widget-content-inner active">
-                    <p>{{ $product->description ?: ($product->name . ' — curated by Curves and Tees luxury boutique, Madina, Accra.') }}</p>
+                    <p>{{ $product->description ?: ($product->name . ' — 100% virgin hair curated by Hair To Toe Beauty Palace, Accra.') }}</p>
                 </div>
                 <div class="widget-content-inner">
-                    <p>Delivery across Accra, nationwide across Ghana, and worldwide. Same-day dispatch available from our Madina boutique. Ask on WhatsApp (057 103 8444) for the exact delivery cost to your location.</p>
+                    <p>Same-day rider dispatch across Accra, nationwide across Ghana, and DHL worldwide shipping. Ask on WhatsApp (055 842 0080 / 054 372 3752) for the exact delivery cost to your location.</p>
                 </div>
                 <div class="widget-content-inner">
-                    <p>No refund. Exchange within 48 hours in original unworn condition. White dresses are not returnable.</p>
+                    <p>Unworn units with intact, uncut lace may be exchanged within 48 hours. Custom-colored or installed units are final sale.</p>
                 </div>
             </div>
         </div>

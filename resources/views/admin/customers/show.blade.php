@@ -7,7 +7,7 @@
             <a href="{{ route('admin.customers.index') }}" style="color: #c58b2b; text-decoration: none; font-size: 13.5px; font-weight: 700;">← Back to Customer Directory</a>
             <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
                 <div style="background: #ffffff; padding: 4px 10px; border-radius: 8px; border: 1.5px solid rgba(197, 139, 43, 0.4); display: inline-flex; align-items: center;">
-                    <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height: 24px; object-fit: contain;">
+                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
                 </div>
                 <h2 style="font-size: 24px; font-weight: 800; color: #181513; margin: 0;">{{ $user->name }}</h2>
             </div>
@@ -22,7 +22,7 @@
                         $cleanPh = '233' . substr($cleanPh, 1);
                     }
                 @endphp
-                <a href="https://wa.me/{{ $cleanPh }}?text={{ urlencode('Hello ' . $user->name . '! This is Curves & Tees boutique stylist.') }}" target="_blank" class="btn btn-sm" style="background: #15803d; color: #fff; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">
+                <a href="https://wa.me/{{ $cleanPh }}?text={{ urlencode('Hello ' . $user->name . '! This is Hair To Toe boutique stylist.') }}" target="_blank" class="btn btn-sm" style="background: #15803d; color: #fff; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;">
                     <span>💬</span> Chat on WhatsApp
                 </a>
             @endif

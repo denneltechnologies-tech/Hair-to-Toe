@@ -72,10 +72,10 @@ class CustomerLead extends Model
     {
         $phone = $this->getWhatsAppNumber();
         $greetingName = $this->name ? ' ' . $this->name : '';
-        $outfit = $this->product_name ?: 'our latest Curves & Tees collections';
+        $outfit = $this->product_name ?: 'our latest Hair To Toe collections';
         $sizeText = $this->selected_size ? ' in ' . $this->selected_size : '';
 
-        $text = "Hello{$greetingName}! 💖 This is Curves & Tees boutique in Madina Estate. We noticed your interest in our {$outfit}{$sizeText}. Can our stylist assist you with sizing or reserving your order today?";
+        $text = "Hello{$greetingName}! 💖 This is Hair To Toe boutique in Madina Estate. We noticed your interest in our {$outfit}{$sizeText}. Can our stylist assist you with sizing or reserving your order today?";
 
         return 'https://wa.me/' . $phone . '?text=' . rawurlencode($text);
     }

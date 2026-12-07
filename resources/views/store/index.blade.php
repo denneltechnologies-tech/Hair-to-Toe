@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', 'Curves & Tees | Luxury Boutique, Madina, Accra')
+@section('title', 'Hair To Toe | Beauty Palace & Luxury Wig Boutique, Accra')
 @section('header_mode', 'home')
 @section('active_nav', 'home')
 
@@ -10,30 +10,30 @@
         if ($slidesToRender->isEmpty()) {
             $slidesToRender = collect([
                 (object) [
-                    'title' => 'Quality *every time*',
-                    'subtitle' => 'Dresses, sets and jumpsuits from Madina.',
+                    'title' => '100% Virgin *Hair*',
+                    'subtitle' => 'HD lace frontals, bone straight, curly & braided wigs in Accra.',
                     'media_type' => 'image',
                     'image_url' => asset('images/editorial/9.jpg'),
                     'embed_video_url' => null,
-                    'button_text' => 'Shop dresses',
+                    'button_text' => 'Shop wigs',
                     'button_link' => route('store.shop'),
                 ],
                 (object) [
-                    'title' => 'Ruffles in white',
-                    'subtitle' => 'Shirt dresses and tiered minis.',
+                    'title' => 'Silk & *Curls*',
+                    'subtitle' => 'Bouncy body wave, deep curls and custom-colored units.',
                     'media_type' => 'image',
-                    'image_url' => asset('images/editorial/8.jpg'),
+                    'image_url' => asset('images/editorial/1.jpg'),
                     'embed_video_url' => null,
-                    'button_text' => 'Shop whites',
-                    'button_link' => route('store.shop', ['q' => 'white']),
+                    'button_text' => 'Shop curls',
+                    'button_link' => route('store.shop', ['q' => 'curly']),
                 ],
                 (object) [
-                    'title' => 'Delivered worldwide',
-                    'subtitle' => 'Visit us in Madina or order on WhatsApp.',
+                    'title' => 'Hair To Toe *Palace*',
+                    'subtitle' => 'Visit our beauty palace in Accra or order via WhatsApp.',
                     'media_type' => 'image',
                     'image_url' => asset('images/editorial/7.jpg'),
                     'embed_video_url' => null,
-                    'button_text' => 'Find us',
+                    'button_text' => 'Visit us',
                     'button_link' => route('store.contact'),
                 ],
             ]);
@@ -66,12 +66,12 @@
             @endphp
             <div class="slide {{ $idx === 0 ? 'active' : '' }}">
                 <div class="box-content">
-                    <h1 class="heading fade-item fade-item-1">{!! $formatHeroHeading($slide->title ?? 'Quality *every time*') !!}</h1>
+                    <h1 class="heading fade-item fade-item-1">{!! $formatHeroHeading($slide->title ?? '100% Virgin *Hair*') !!}</h1>
                     @if(!empty($slide->subtitle))
                         <p class="fade-item fade-item-2">{{ $slide->subtitle }}</p>
                     @endif
                     <a href="{{ $btnHref }}" class="tf-btn btn-white btn-lg always-arrow fade-item fade-item-3">
-                        <span>{{ $slide->button_text ?: 'Shop dresses' }}</span>
+                        <span>{{ $slide->button_text ?: 'Shop wigs' }}</span>
                         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                     </a>
                 </div>
@@ -79,7 +79,7 @@
                     @if(($slide->media_type ?? 'image') === 'video' && !empty($slide->embed_video_url))
                         <video src="{{ $slide->embed_video_url }}" autoplay muted loop playsinline></video>
                     @else
-                        <img src="{{ $imgSrc }}" alt="{{ strip_tags($slide->title ?? 'Curves and Tees') }}" @if($idx === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+                        <img src="{{ $imgSrc }}" alt="{{ strip_tags($slide->title ?? 'Hair To Toe Beauty Palace') }}" @if($idx === 0) fetchpriority="high" @else loading="lazy" @endif decoding="async">
                     @endif
                 </div>
             </div>
@@ -123,17 +123,17 @@
         </section>
     @endif
 
-    <!-- Featured Filter Section: Quality you can feel -->
+    <!-- Featured Filter Section: Crowned in Luxury -->
     <section class="pt-feature container" id="feature">
-        <h3 class="section-title-center wow">Quality you can feel</h3>
-        <p class="lede">Dresses, sets and jumpsuits from the Madina boutique. Pick a piece and WhatsApp to order.</p>
+        <h3 class="section-title-center wow">Crowned in luxury</h3>
+        <p class="lede">100% virgin wigs, HD lace frontals, bundles &amp; salon beauty services from Hair To Toe Beauty Palace. Pick your unit and order on WhatsApp.</p>
 
         <div class="chips" id="fChips">
             <button type="button" data-f="all" class="active">Everything</button>
-            <button type="button" data-tag="white">Whites</button>
-            <button type="button" data-tag="bright">Brights</button>
-            <button type="button" data-tag="print">Prints</button>
-            <button type="button" data-tag="ruffle">Ruffles</button>
+            <button type="button" data-tag="straight">Bone Straight</button>
+            <button type="button" data-tag="curly">Curly &amp; Wave</button>
+            <button type="button" data-tag="bob">Bobs &amp; Pixie</button>
+            <button type="button" data-tag="braided">Braided</button>
             @foreach($chipCategories as $chipCat)
                 <button type="button" data-f="{{ \Illuminate\Support\Str::slug($chipCat->name) }}">{{ $chipCat->name }}</button>
             @endforeach
@@ -141,7 +141,7 @@
 
         @if($allProducts->isEmpty())
             <div class="empty-state">
-                <p class="text-2">New pieces are arriving soon at our Madina boutique.</p>
+                <p class="text-2">New luxury wigs and hair units are arriving soon at Hair To Toe Beauty Palace.</p>
             </div>
         @else
             <div class="grid-layout" id="fGrid">
@@ -160,7 +160,7 @@
             <div class="container">
                 <div class="widget-tab-3 wow" role="tablist">
                     <button type="button" class="active" data-tab="new" role="tab">New arrivals</button>
-                    <button type="button" data-tab="best" role="tab">Ruffles we love</button>
+                    <button type="button" data-tab="best" role="tab">Bestselling wigs</button>
                 </div>
 
                 <div class="grid-layout" id="tabGrid">
@@ -217,15 +217,15 @@
             nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
         }
 
-        /* 3. "Quality you can feel" Filter Chips (supports style tags & categories) */
+        /* 3. "Crowned in luxury" Filter Chips (supports hair textures & categories) */
         const fChips = document.getElementById('fChips');
         const fItems = [...document.querySelectorAll('#fGrid .f-item')];
         if (fChips && fItems.length) {
             const tagKeywords = {
-                white: ['white', 'ivory', 'cream'],
-                bright: ['bright', 'yellow', 'red', 'scarlet', 'crimson', 'emerald', 'cobalt', 'sapphire', 'teal', 'green', 'rainbow', 'mustard'],
-                print: ['print', 'chevron', 'polka', 'stripe', 'botanical', 'floral'],
-                ruffle: ['ruffle', 'flounce', 'tiered', 'hanky', 'ruched']
+                straight: ['straight', 'silk', 'silky', 'bone'],
+                curly: ['curly', 'curl', 'wave', 'water', 'deep', 'kinky', 'afro'],
+                bob: ['bob', 'pixie', 'short', 'blunt'],
+                braided: ['braid', 'braided', 'knotless', 'boho', 'loc']
             };
             fChips.addEventListener('click', (e) => {
                 const b = e.target.closest('button');
@@ -238,9 +238,6 @@
                     let match = false;
                     if (f === 'all') {
                         match = true;
-                    } else if (tag === 'white') {
-                        const ttl = item.dataset.itemTitle || '';
-                        match = tagKeywords.white.some(kw => ttl.includes(kw));
                     } else if (tag && tagKeywords[tag]) {
                         const txt = item.dataset.itemText || '';
                         match = tagKeywords[tag].some(kw => txt.includes(kw));

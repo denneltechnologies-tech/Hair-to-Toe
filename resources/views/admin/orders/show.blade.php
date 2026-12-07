@@ -6,7 +6,7 @@
         <div class="page-head">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div style="background: #ffffff; padding: 4px 10px; border-radius: 8px; border: 1.5px solid rgba(197, 139, 43, 0.4); display: inline-flex; align-items: center;">
-                    <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height: 24px; object-fit: contain;">
+                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
                 </div>
                 <h3 class="page-title" style="margin: 0;">Order #{{ $order->order_number }}</h3>
             </div>
@@ -25,7 +25,7 @@
                 <tr>
                     <th>Customer WhatsApp</th>
                     <td>
-                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $order->deliveryInformation->phone) }}?text={{ rawurlencode('Hello ' . $order->deliveryInformation->recipient_name . '! This is Curves & Tees regarding your order #' . $order->order_number . '.') }}" target="_blank" class="btn btn-sm" style="background:#25D366; color:#fff; font-weight:700;">
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $order->deliveryInformation->phone) }}?text={{ rawurlencode('Hello ' . $order->deliveryInformation->recipient_name . '! This is Hair To Toe regarding your order #' . $order->order_number . '.') }}" target="_blank" class="btn btn-sm" style="background:#25D366; color:#fff; font-weight:700;">
                             💬 Chat Customer on WhatsApp ↗
                         </a>
                     </td>

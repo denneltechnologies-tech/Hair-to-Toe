@@ -59,10 +59,10 @@ class LeadTrackingController extends Controller
             $uniqueSuffix = substr($cleanPhone, -4) ?: Str::random(4);
             $email = !empty($validated['email'])
                 ? $validated['email']
-                : ('customer_' . $slug . '_' . $uniqueSuffix . '@curvesandtees.com');
+                : ('customer_' . $slug . '_' . $uniqueSuffix . '@hairtotoegh.com');
 
             if (User::where('email', $email)->exists()) {
-                $email = 'customer_' . Str::random(8) . '@curvesandtees.com';
+                $email = 'customer_' . Str::random(8) . '@hairtotoegh.com';
             }
 
             $user = User::create([

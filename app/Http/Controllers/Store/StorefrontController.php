@@ -27,7 +27,7 @@ class StorefrontController extends Controller
     ) {}
 
     /**
-     * Display the main Curves & Tees boutique homepage (or delegate filter queries to shop).
+     * Display the main Hair To Toe boutique homepage (or delegate filter queries to shop).
      */
     public function index(Request $request): View
     {
@@ -56,7 +56,7 @@ class StorefrontController extends Controller
             'hero_title' => HeroSetting::get('hero_title', 'Quality *every time*'),
             'hero_subtitle' => HeroSetting::get('hero_subtitle', 'Dresses, sets and jumpsuits from Madina.'),
             'hero_video_url' => HeroSetting::get('hero_video_url', ''),
-            'hero_video_title' => HeroSetting::get('hero_video_title', 'Curves and Tees • Madina Boutique'),
+            'hero_video_title' => HeroSetting::get('hero_video_title', 'Hair To Toe • Madina Boutique'),
             'hero_video_caption' => HeroSetting::get('hero_video_caption', 'Quality dresses, sets and jumpsuits from Madina, Accra.'),
             'hero_mode' => HeroSetting::get('hero_mode', 'slides'),
         ];
@@ -282,9 +282,9 @@ class StorefrontController extends Controller
         if (!$user) {
             $slug = Str::slug($validated['recipient_name'], '_') ?: 'customer';
             $uniqueSuffix = substr($cleanPhone, -4) ?: Str::random(4);
-            $email = 'customer_' . $slug . '_' . $uniqueSuffix . '@curvesandtees.com';
+            $email = 'customer_' . $slug . '_' . $uniqueSuffix . '@hairtotoegh.com';
             if (User::where('email', $email)->exists()) {
-                $email = 'customer_' . Str::random(8) . '@curvesandtees.com';
+                $email = 'customer_' . Str::random(8) . '@hairtotoegh.com';
             }
 
             $user = User::create([
@@ -371,7 +371,7 @@ class StorefrontController extends Controller
         if ($validated['payment_method'] === 'paystack') {
             try {
                 // Initialize Paystack with dummy or real credentials
-                $email = $order->user?->email ?? ('customer_' . Str::slug($order->deliveryInformation->recipient_name, '_') . '@curvesandtees.com');
+                $email = $order->user?->email ?? ('customer_' . Str::slug($order->deliveryInformation->recipient_name, '_') . '@hairtotoegh.com');
                 $res = $this->paystackService->initializeTransaction(
                     $email,
                     $order->total,
@@ -424,7 +424,7 @@ class StorefrontController extends Controller
     }
 
     /**
-     * Generate Curves & Tees order number (e.g. CT-849201).
+     * Generate Hair To Toe order number (e.g. CT-849201).
      */
     public static function generateOrderNumber(): string
     {

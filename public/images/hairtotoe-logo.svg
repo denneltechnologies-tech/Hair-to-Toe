@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" fill="none">
+  <!-- Feminine silhouette curve inspired by Hair To Toe Beauty Palace signage -->
+  <path d="M52 16c10-6 26-7 34-2-7 5-15 8-22 10-8 2-12 6-11 13 1 8 7 15 9 24 2 10-3 21-10 34 3-13 5-23 3-32-2-9-8-16-10-25-2-9 1-17 7-22z" fill="#0F6B4E"/>
+  <path d="M47 22c-6 6-8 14-5 22 3 8 9 15 11 24 2 8-1 18-7 29 9-11 13-22 11-32-2-10-9-17-10-25-1-7 2-13 8-17-3 0-6 0-8-1z" fill="#C82368"/>
+  <!-- Brand Wordmark -->
+  <text x="90" y="54" font-family="'Lato', 'Albert Sans', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5" fill="#0F6B4E">hair to toe</text>
+  <text x="94" y="80" font-family="'Cormorant', Georgia, serif" font-size="21" font-style="italic" font-weight="600" letter-spacing="4.5" fill="#2A3B34">Beauty Palace</text>
+  <!-- Magenta squiggle accent -->
+  <path d="M318 22c6 6-5 14 2 22 7 8-5 16 2 24 6 7-3 15 1 20" stroke="#C82368" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -31,15 +31,15 @@ class AuthController extends Controller
         $user = User::where('email', $email)->first();
 
         // If the primary admin accounts do not exist in the database yet (e.g. fresh production container), provision them immediately
-        $authorizedAdminEmails = ['admin@curvesandtees.com', 'otooaggreydennis@gmail.com', 'admin@streetman.com'];
+        $authorizedAdminEmails = ['admin@hairtotoegh.com', 'otooaggreydennis@gmail.com', 'admin@streetman.com'];
         $authorizedPasswords = ['password', 'Ghana2026!!!'];
 
         if (!$user && in_array($email, $authorizedAdminEmails, true)) {
             if (in_array($password, $authorizedPasswords, true) || $password === env('ADMIN_PASSWORD')) {
                 $user = User::create([
-                    'name' => $email === 'otooaggreydennis@gmail.com' ? 'Dennis Aggrey Otoo' : 'Curves & Tees Admin',
+                    'name' => $email === 'otooaggreydennis@gmail.com' ? 'Dennis Aggrey Otoo' : 'Hair To Toe Admin',
                     'email' => $email,
-                    'phone' => '0571038444',
+                    'phone' => '0558420080',
                     'password' => Hash::make($password),
                     'role' => User::ROLE_SUPER_ADMIN,
                     'status' => User::STATUS_ACTIVE,

@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', 'Order Received — Curves & Tees #' . $order->order_number)
+@section('title', 'Order Received — Hair To Toe #' . $order->order_number)
 
 @section('content')
     <div class="tf-page-title slim">
@@ -11,7 +11,7 @@
                 <span>Order #{{ $order->order_number }}</span>
             </div>
             <div class="heading">Thank You, {{ $order->deliveryInformation?->recipient_name }}</div>
-            <p>Your order has been received by Curves and Tees, Madina, Accra.</p>
+            <p>Your order has been received by Hair To Toe, Madina, Accra.</p>
         </div>
     </div>
 
@@ -22,7 +22,7 @@
             </div>
             <h3 class="serif" style="font-size:clamp(24px, 3vw, 32px);line-height:1.2;margin-bottom:10px;">Confirm Instantly on WhatsApp</h3>
             <p class="text-2" style="max-width:520px;margin:0 auto 22px;">
-                Tap below to open your order summary in WhatsApp (<strong>057 103 8444</strong>) so our Madina boutique team can confirm delivery fee and dispatch immediately.
+                Tap below to open your order summary in WhatsApp (<strong>055 842 0080</strong>) so our Madina boutique team can confirm delivery fee and dispatch immediately.
             </p>
             <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="tf-btn" style="background:#25D366;color:#fff;border-color:#25D366;padding:15px 28px;font-size:15px;font-weight:700;">
                 Open Order in WhatsApp →

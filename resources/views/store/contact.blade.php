@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', 'Contact Us — Curves & Tees')
+@section('title', 'Contact Us — Hair To Toe Beauty Palace')
 @section('header_mode', 'home')
 @section('active_nav', 'contact')
 
@@ -11,25 +11,31 @@
         </div>
     </div>
 
-    <div class="ph plain i10 map-wrap" role="img" aria-label="Curves and Tees Madina Boutique"></div>
+    <div class="ph plain has-media map-wrap" role="img" aria-label="Hair To Toe Beauty Palace Showroom">
+        <img src="{{ asset('images/shopfront.jpg') }}" alt="Hair To Toe Beauty Palace Shopfront" style="object-position:center;">
+    </div>
 
     <section class="contact-wrap">
         <div class="tf-content-left info wow">
-            <h5>Visit Our Store</h5>
+            <h5>Visit Our Beauty Palace</h5>
 
             <h6>Address</h6>
-            <p>Curves and Tees, Madina, Accra</p>
+            <p>Hair To Toe Beauty Palace, Madina / IPS Road, Accra</p>
 
             <h6>Phone / WhatsApp</h6>
-            <p><a href="https://wa.me/233571038444" target="_blank" rel="noopener">057 103 8444</a></p>
+            <p>
+                <a href="https://wa.me/233558420080" target="_blank" rel="noopener">055 842 0080</a>
+                &nbsp;/&nbsp;
+                <a href="https://wa.me/233543723752" target="_blank" rel="noopener">054 372 3752</a>
+            </p>
 
             <h6>Instagram</h6>
-            <p><a href="https://www.instagram.com/curves_and_tees/?hl=en" target="_blank" rel="noopener">@curves_and_tees</a></p>
+            <p><a href="https://www.instagram.com/hairtotoegh/?hl=en" target="_blank" rel="noopener">@hairtotoegh</a></p>
 
             <h6>Opening Hours</h6>
-            <p>Monday – Saturday: 9:00 AM – 7:00 PM</p>
+            <p>Monday – Saturday: 8:30 AM – 8:00 PM</p>
 
-            <a href="https://goo.gl/maps/S7qtVqWJsK31mJtr8" target="_blank" rel="noopener" class="btn-line">
+            <a href="https://maps.google.com/?q=Hair+to+Toe+Beauty+Palace+Accra" target="_blank" rel="noopener" class="btn-line">
                 Open in Google Maps
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -37,7 +43,7 @@
 
         <div class="tf-content-right wow" style="--d:.1s">
             <h5 class="serif" style="font-size:32px;line-height:38px;margin-bottom:12px">Get in Touch</h5>
-            <p class="text-2" style="margin-bottom:24px">Questions about sizes, stock or delivery? Send a message and it opens in WhatsApp, ready to send.</p>
+            <p class="text-2" style="margin-bottom:24px">Questions about wig lengths, lace types, salon bookings, or delivery? Send a message and it opens in WhatsApp, ready to send.</p>
 
             <form id="contactWaForm">
                 <div class="grid-2">
@@ -78,7 +84,7 @@
             notes: (area ? `Area: ${area} | ` : '') + message
         });
 
-        const text = `Hello Curves and Tees, this is ${name} (${phone})${area ? ' from ' + area : ''}.\n${message}`;
+        const text = `Hello Hair To Toe Beauty Palace, this is ${name} (${phone})${area ? ' from ' + area : ''}.\n${message}`;
         window.open(waHref(text), '_blank');
     });
 </script>

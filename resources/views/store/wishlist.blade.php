@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', 'Your Wishlist — Curves & Tees')
+@section('title', 'Your Wishlist — Hair To Toe')
 
 @section('content')
     <div class="tf-page-title slim">

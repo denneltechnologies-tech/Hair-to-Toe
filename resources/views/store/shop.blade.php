@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', ($activeCategory ? $activeCategory->name : 'Shop Collections') . ' — Curves & Tees')
+@section('title', ($activeCategory ? $activeCategory->name : 'Shop Collections') . ' — Hair To Toe')
 @section('active_nav', request('view') === 'all' ? 'shopnow' : 'shop')
 
 @section('content')

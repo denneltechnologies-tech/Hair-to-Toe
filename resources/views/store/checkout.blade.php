@@ -1,6 +1,6 @@
 @extends('store.layouts.app')
 
-@section('title', 'Check Out — Curves & Tees')
+@section('title', 'Check Out — Hair To Toe Beauty Palace')
 
 @section('content')
     <div class="tf-page-title slim">
@@ -19,7 +19,7 @@
             @csrf
             <div>
                 <h5 class="serif" style="font-size:32px;line-height:38px;margin-bottom:8px">Delivery details</h5>
-                <p class="text-2" style="margin-bottom:24px">Your order is recorded and confirmed with Curves and Tees in Madina for fast dispatch.</p>
+                <p class="text-2" style="margin-bottom:24px">Your order is recorded and confirmed with Hair To Toe Beauty Palace in Accra for fast dispatch.</p>
 
                 <div class="tf-field">
                     <label for="recipient_name">Full Name *</label>
@@ -29,7 +29,7 @@
                 <div class="grid-2">
                     <div class="tf-field">
                         <label for="phone">WhatsApp / Phone Number *</label>
-                        <input type="tel" id="phone" name="phone" required placeholder="e.g. 057 103 8444">
+                        <input type="tel" id="phone" name="phone" required placeholder="e.g. 055 842 0080">
                     </div>
                     <div class="tf-field">
                         <label for="regionSelect">Region</label>
@@ -59,7 +59,7 @@
 
                 <div class="tf-field">
                     <label for="additional_notes">Order notes (optional)</label>
-                    <textarea id="additional_notes" name="additional_notes" placeholder="Preferred delivery time, sizing notes, or instructions"></textarea>
+                    <textarea id="additional_notes" name="additional_notes" placeholder="Preferred delivery time, wig length/cap notes, or salon pickup"></textarea>
                 </div>
 
                 <h5 class="serif" style="font-size:28px;line-height:34px;margin:28px 0 14px">Payment method</h5>
@@ -68,7 +68,7 @@
                     <input type="radio" name="payment_method" value="whatsapp" checked>
                     <div>
                         <strong>Send order on WhatsApp (Recommended)</strong>
-                        <small>Opens your order in WhatsApp (+233 57 103 8444) so Curves and Tees can confirm stock, delivery fee and MoMo payment.</small>
+                        <small>Opens your order in WhatsApp (+233 55 842 0080) so Hair To Toe can confirm stock, delivery fee and MoMo payment.</small>
                     </div>
                 </label>
 
@@ -107,7 +107,7 @@
                 </div>
 
                 <p class="text-2" style="margin:16px 0;font-size:13px;">
-                    Delivery fee and dispatch timing are confirmed with Curves and Tees on WhatsApp.
+                    Delivery fee and dispatch timing are confirmed with Hair To Toe on WhatsApp.
                 </p>
 
                 <label class="check" style="margin-bottom:18px">

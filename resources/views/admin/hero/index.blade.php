@@ -89,7 +89,7 @@
                 <div class="grid-2" style="gap: 12px; margin-top: 10px;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="hero_video_title">Video Title</label>
-                        <input type="text" id="hero_video_title" name="hero_video_title" value="{{ old('hero_video_title', $settings['hero_video_title']) }}" placeholder="Curves & Tees • Lookbook">
+                        <input type="text" id="hero_video_title" name="hero_video_title" value="{{ old('hero_video_title', $settings['hero_video_title']) }}" placeholder="Hair To Toe • Lookbook">
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label for="hero_mode">Hero Display Mode</label>

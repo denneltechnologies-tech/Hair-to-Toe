@@ -8,7 +8,7 @@
                 <a href="{{ route('admin.customers.show', $user) }}" style="color: #c58b2b; text-decoration: none; font-size: 13.5px; font-weight: 700;">← Back to Customer Profile</a>
                 <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
                     <div style="background: #ffffff; padding: 4px 10px; border-radius: 8px; border: 1.5px solid rgba(197, 139, 43, 0.4); display: inline-flex; align-items: center;">
-                        <img src="{{ asset('images/curves-logo.png') }}" alt="Curves & Tees" style="height: 24px; object-fit: contain;">
+                        <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
                     </div>
                     <h2 style="font-size: 22px; font-weight: 800; color: #181513; margin: 0;">Edit Customer Profile</h2>
                 </div>

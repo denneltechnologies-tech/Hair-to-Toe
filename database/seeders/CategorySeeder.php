@@ -4,54 +4,36 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class CategorySeeder extends Seeder
 {
     public function run(): void
     {
         $categories = [
-            'Corporate Wears' => 'categories/corporate-wears.jpg',
-            'Party Dresses' => 'categories/party-dresses.jpg',
-            'Evening Dresses' => 'categories/evening-dresses.jpg',
-            'Luxury Wears' => 'categories/luxury-wears.jpg',
-            'Two Piece Sets' => 'categories/two-piece-sets.jpg',
-            'Casuals' => 'categories/casuals.jpg',
-            'Tops, Shirts & Tees' => 'categories/tops-shirts-tees.jpg',
-            'Denim' => 'categories/denim.jpg',
-            'Tummy Control & Bras' => 'categories/tummy-control-bras.jpg',
-            'Pants & Shorts' => 'categories/pants-shorts.jpg',
-            'Shoes & Bags' => 'categories/shoes-bags.jpg',
-            'Accessories' => 'categories/accessories.jpg',
+            'Lace Frontal Wigs' => 'categories/lace-frontal-wigs.jpg',
+            'Bone Straight Wigs' => 'categories/bone-straight-wigs.jpg',
+            'Curly & Water Wave' => 'categories/curly-water-wave.jpg',
+            'Bob & Pixie Wigs' => 'categories/bob-pixie-wigs.jpg',
+            'Braided Wigs' => 'categories/braided-wigs.jpg',
+            'Virgin Hair Bundles' => 'categories/virgin-hair-bundles.jpg',
+            'Colored & Highlight Wigs' => 'categories/colored-highlight-wigs.jpg',
+            'Closures & Frontals' => 'categories/closures-frontals.jpg',
+            'Wig Care & Styling' => 'categories/wig-care-styling.jpg',
+            'Beauty Palace Services' => 'categories/beauty-palace-services.jpg',
         ];
 
         foreach ($categories as $name => $image) {
-            $cat = Category::firstOrCreate(
+            Category::updateOrCreate(
                 ['name' => $name],
                 [
                     'image' => $image,
                     'status' => Category::STATUS_ACTIVE,
                 ]
             );
-            if (!$cat->image) {
-                $cat->update(['image' => $image]);
-            }
         }
 
-        // Assign images and deactivate redundant duplicate categories so only the 12 Curated Collections show on the storefront
-        $legacyDuplicates = [
-            'Dresses & Jumpsuits' => 'categories/dresses-jumpsuits.jpg',
-            'Tops & Graphic Tees' => 'categories/tops-graphic-tees.jpg',
-            'Two-Piece Sets & Co-Ords' => 'categories/two-piece-sets-co-ords.jpg',
-            'Pants, Skirts & Denim' => 'categories/pants-skirts-denim.jpg',
-            'Accessories & Essentials' => 'categories/accessories-essentials.jpg',
-        ];
-
-        foreach ($legacyDuplicates as $name => $image) {
-            Category::where('name', $name)->update([
-                'image' => $image,
-                'status' => Category::STATUS_INACTIVE,
-            ]);
-        }
+        // Deactivate legacy non-hair categories if upgrading an existing database
+        Category::whereNotIn('name', array_keys($categories))
+            ->update(['status' => Category::STATUS_INACTIVE]);
     }
 }

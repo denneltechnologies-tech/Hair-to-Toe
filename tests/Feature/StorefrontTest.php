@@ -24,7 +24,7 @@ class StorefrontTest extends TestCase
 
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('Curves & Tees');
+        $response->assertSee('Hair To Toe');
         $response->assertSee('Ribbed Midi Dress');
         $response->assertSee('Corporate Wears');
         // Ensure Admin Portal is removed from footer
@@ -81,7 +81,7 @@ class StorefrontTest extends TestCase
         $this->assertNotNull($order);
         $this->assertEquals(310.00, (float) $order->total);
         $this->assertEquals('Ama Osei', $order->deliveryInformation->recipient_name);
-        $this->assertStringContainsString('https://wa.me/233571038444', $response->json('whatsapp_url'));
+        $this->assertStringContainsString('https://wa.me/233558420080', $response->json('whatsapp_url'));
 
         // Verify order success page renders cleanly
         $this->get(route('store.order.success', $order->order_number))->assertStatus(200)->assertSee($order->order_number);
@@ -101,8 +101,8 @@ class StorefrontTest extends TestCase
         $this->get('/shop?category=' . $category->id)->assertStatus(200)->assertSee('Party Dresses');
         $this->get('/cart')->assertStatus(200)->assertSee('Shopping Cart');
         $this->get('/wishlist')->assertStatus(200)->assertSee('Your wishlist');
-        $this->get('/about')->assertStatus(200)->assertSee('We are Curves and Tees');
-        $this->get('/contact')->assertStatus(200)->assertSee('Visit Our Store');
+        $this->get('/about')->assertStatus(200)->assertSee('We are Hair To Toe Beauty Palace');
+        $this->get('/contact')->assertStatus(200)->assertSee('Visit Our Beauty Palace');
         $this->get('/policy')->assertStatus(200)->assertSee('Shop policies');
         $this->get('/checkout')->assertStatus(200)->assertSee('Check Out');
     }

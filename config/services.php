@@ -47,7 +47,7 @@ return [
     ],
 
     'whatsapp' => [
-        'store_phone' => env('WHATSAPP_STORE_PHONE', '233571038444'),
+        'store_phone' => env('WHATSAPP_STORE_PHONE', '233558420080'),
     ],
 
 ];
