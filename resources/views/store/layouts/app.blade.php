@@ -6,7 +6,7 @@
     <title>@yield('title', 'Hair To Toe | Beauty Palace & Luxury Wig Boutique, Accra')</title>
     <meta name="description" content="100% Virgin Hair, HD Lace Frontal Wigs, Bone Straight, Curly & Braided Wigs, and Beauty Palace services in Madina, Accra. Delivery worldwide. WhatsApp 055 842 0080 / 054 372 3752.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#0F6B4E">
+    <meta name="theme-color" content="#007352">
     <meta property="og:title" content="@yield('title', 'Hair To Toe | Beauty Palace & Luxury Wig Boutique, Accra')">
     <meta property="og:description" content="100% Virgin Hair, HD Lace Frontal Wigs, Bone Straight, Curly & Braided Wigs, and Beauty Palace services in Madina, Accra. WhatsApp 055 842 0080 / 054 372 3752.">
     <meta property="og:image" content="{{ asset('images/editorial/og.jpg') }}">
@@ -14,12 +14,12 @@
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/hairtotoe-logo.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/hairtotoe-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Cormorant:ital,wght@0,600;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/boutique.css') }}?v=20261207_htt1">
+    <link rel="stylesheet" href="{{ asset('css/boutique.css') }}?v=20261207_htt2">
 
     @stack('styles')
 </head>
@@ -60,8 +60,7 @@
                 </button>
                 @if(!$isHomeHeader)
                     <a class="logo" href="{{ route('store.index') }}" aria-label="Hair To Toe home">
-                        <b>Hair To Toe</b>
-                        <small>beauty palace · accra</small>
+                        <img class="brand-logo" src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Beauty Palace">
                     </a>
                 @endif
             </div>
@@ -69,14 +68,12 @@
             <div>
                 @if($isHomeHeader)
                     <a class="logo" href="{{ route('store.index') }}" aria-label="Hair To Toe home">
-                        <b>Hair To Toe</b>
-                        <small>beauty palace · accra</small>
+                        <img class="brand-logo" src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Beauty Palace">
                     </a>
                 @else
                     <div class="center-logo">
                         <a class="logo" href="{{ route('store.index') }}" aria-label="Hair To Toe home">
-                            <b>Hair To Toe</b>
-                            <small>beauty palace · accra</small>
+                            <img class="brand-logo" src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Beauty Palace">
                         </a>
                     </div>
                     <nav class="inline-nav" aria-label="Main navigation">
@@ -115,8 +112,7 @@
     <aside class="offcanvas start" id="mbMenu" aria-label="Menu">
         <div class="offcanvas-head">
             <a class="logo" href="{{ route('store.index') }}" style="align-items:flex-start">
-                <b>Hair To Toe</b>
-                <small>beauty palace · accra</small>
+                <img class="brand-logo" src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Beauty Palace" style="height:40px">
             </a>
             <button type="button" class="icon-close" data-close aria-label="Close menu">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -332,8 +328,7 @@
             <div>
                 <div class="footer-logo">
                     <a class="logo" href="{{ route('store.index') }}" style="align-items:flex-start">
-                        <b>Hair To Toe</b>
-                        <small>beauty palace · accra</small>
+                        <img class="brand-logo" src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Beauty Palace" style="height:52px">
                     </a>
                 </div>
                 <ul class="footer-infor">

@@ -67,7 +67,7 @@
     <div class="blob blob-b"></div>
     <div class="login-card">
         <div class="logo-wrap">
-            <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe Logo">
+            <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Logo">
         </div>
         <div class="portal-title">
             <h2>Boutique Administration</h2>

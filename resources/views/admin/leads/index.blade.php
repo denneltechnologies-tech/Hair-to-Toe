@@ -242,7 +242,7 @@
             <div style="padding:18px 22px; border-bottom:1px solid rgba(197, 139, 43, 0.25); display:flex; justify-content:space-between; align-items:center; background:#181513; color:#fff; border-radius:16px 16px 0 0;">
                 <div style="display:flex; align-items:center; gap:12px;">
                     <div style="background:#fff; padding:6px 10px; border-radius:8px; display:inline-flex; align-items:center;">
-                        <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height:22px; object-fit:contain;">
+                        <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe" style="height:22px; object-fit:contain;">
                     </div>
                     <div>
                         <h3 id="modalClientName" style="font-size:16px; font-weight:800; margin:0; letter-spacing:-0.3px; color:#fff;">Client Inquiry Details</h3>

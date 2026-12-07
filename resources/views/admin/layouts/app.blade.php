@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Hair To Toe Admin')</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/hairtotoe-logo.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/hairtotoe-logo.png') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #1f2937; }
@@ -343,7 +343,7 @@
         <div class="sidebar-brand-card">
             <a href="{{ route('admin.dashboard') }}" style="text-decoration: none; display: block;">
                 <div class="sidebar-brand-box">
-                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe">
+                    <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe">
                 </div>
             </a>
             <div class="sidebar-brand-badge">Boutique Administration</div>
@@ -388,7 +388,7 @@
         <div class="admin-drawer-panel" onclick="event.stopPropagation()">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.25);">
                 <div style="background: #ffffff; padding: 6px 14px; border-radius: 10px; border: 1.5px solid rgba(197,139,43,0.5); box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 28px; width: auto; object-fit: contain; display: block;">
+                    <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe" style="height: 28px; width: auto; object-fit: contain; display: block;">
                 </div>
                 <button type="button" onclick="toggleAdminDrawer(false)" aria-label="Close menu" style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #f5eedb; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;">&times;</button>
             </div>
@@ -474,7 +474,7 @@
                     </button>
                     <a href="{{ route('admin.dashboard') }}" title="Hair To Toe Dashboard" style="display: flex; text-decoration: none;">
                         <div class="topbar-logo-badge">
-                            <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe Logo">
+                            <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe Logo">
                         </div>
                     </a>
                     <div>
@@ -499,7 +499,7 @@
 
             <footer style="margin-top: 40px; padding: 20px 0 10px 0; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: #6b7280;">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 20px; object-fit: contain;">
+                    <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe" style="height: 20px; object-fit: contain;">
                     <span>Hair To Toe Ghana • Boutique Management & Online Catalog</span>
                 </div>
                 <div style="display: flex; gap: 16px; align-items: center;">

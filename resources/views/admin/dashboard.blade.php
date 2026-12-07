@@ -6,7 +6,7 @@
     <div style="background: linear-gradient(135deg, #181513 0%, #28221c 100%); border-radius: 16px; padding: 22px 26px; margin-bottom: 24px; border: 1.5px solid rgba(197, 139, 43, 0.4); box-shadow: 0 6px 20px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
         <div style="display: flex; align-items: center; gap: 18px;">
             <div style="background: #ffffff; padding: 8px 16px; border-radius: 12px; border: 1.5px solid #c58b2b; box-shadow: 0 4px 14px rgba(0,0,0,0.25); display: flex; align-items: center;">
-                <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 38px; width: auto; object-fit: contain;">
+                <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe" style="height: 38px; width: auto; object-fit: contain;">
             </div>
             <div>
                 <div style="color: #c58b2b; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;">Hair To Toe Boutique Management</div>

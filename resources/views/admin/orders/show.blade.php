@@ -6,7 +6,7 @@
         <div class="page-head">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div style="background: #ffffff; padding: 4px 10px; border-radius: 8px; border: 1.5px solid rgba(197, 139, 43, 0.4); display: inline-flex; align-items: center;">
-                    <img src="{{ asset('images/hairtotoe-logo.svg') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
+                    <img src="{{ asset('images/hairtotoe-logo.png') }}" alt="Hair To Toe" style="height: 24px; object-fit: contain;">
                 </div>
                 <h3 class="page-title" style="margin: 0;">Order #{{ $order->order_number }}</h3>
             </div>

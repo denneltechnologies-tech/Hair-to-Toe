@@ -5,11 +5,11 @@
    ========================================================================= */
 
 :root {
-  --main: #0F6B4E;
+  --main: #007352;
   --white: #ffffff;
-  --primary: #C82368;
-  --announce: #0B553E;
-  --sale: #C82368;
+  --primary: #E10B76;
+  --announce: #005C41;
+  --sale: #E10B76;
   --text-2: #4A5550;
   --text-3: #86948E;
   --line: #E5ECE8;
@@ -18,7 +18,7 @@
   --footer: #F6FBF9;
   --cream: #F9FDFB;
   --hero: #EAF5F0;
-  --success: #0F6B4E;
+  --success: #007352;
 
   --font: "Lato", "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Cormorant", Georgia, serif;
@@ -135,6 +135,7 @@ del { color: var(--text-3); font-weight: 400; margin-right: 6px; }
 .header-top .left { display: flex; align-items: center; gap: 18px; }
 .logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: var(--main); max-width: 100%; text-align: center; }
 .logo:hover { color: var(--main); }
+.logo img.brand-logo { height: clamp(38px, 4.5vw, 54px); width: auto; max-width: 210px; object-fit: contain; display: block; }
 .logo b { font-size: clamp(20px, 2.4vw, 28px); text-transform: none; white-space: nowrap; }
 .logo small { font-size: clamp(8px, .85vw, 10px); letter-spacing: .28em; text-transform: uppercase; margin-top: 4px; font-style: italic; font-family: Georgia, "Times New Roman", serif; white-space: nowrap; }
 .nav-icon { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
