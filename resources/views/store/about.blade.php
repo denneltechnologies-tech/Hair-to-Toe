@@ -15,7 +15,7 @@
 
     <section class="about-section wow">
         <div class="heading">We are Hair To Toe Beauty Palace</div>
-        <p>Hair To Toe Beauty Palace is Accra's premier destination for 100% virgin hair, HD lace frontal wigs, custom coloring, wig installations, and full-service beauty care in Madina &amp; East Legon. WhatsApp 055 842 0080 or 054 372 3752.</p>
+        <p>Hair To Toe Beauty Palace is Accra's premier destination for 100% virgin hair, HD lace frontal wigs, signature pixie &amp; bob units, custom coloring, and full-service beauty care at our **East Legon** &amp; **Teshie** branches. WhatsApp 055 842 0080 or 054 372 3752.</p>
     </section>
 
     <div class="tf-content-wrap">
@@ -51,8 +51,8 @@
             <div class="ic">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
             </div>
-            <h6>Accra Palace</h6>
-            <p>Madina / IPS Road Showroom</p>
+            <h6>Accra Branches</h6>
+            <p>East Legon &amp; Teshie Showrooms</p>
         </div>
         <div class="wow">
             <div class="ic">

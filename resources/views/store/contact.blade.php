@@ -19,8 +19,8 @@
         <div class="tf-content-left info wow">
             <h5>Visit Our Beauty Palace</h5>
 
-            <h6>Address</h6>
-            <p>Hair To Toe Beauty Palace, Madina / IPS Road, Accra</p>
+            <h6>Branches</h6>
+            <p>East Legon Branch &amp; Teshie Branch, Accra, Ghana</p>
 
             <h6>Phone / WhatsApp</h6>
             <p>
