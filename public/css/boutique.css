@@ -567,6 +567,18 @@ body.has-sticky-atc .wa-float { bottom: calc(152px + env(safe-area-inset-bottom,
    RESPONSIVE BREAKPOINTS (All Screen Sizes: 2560px -> 320px)
    ========================================================================= */
 
+/* Touch devices: show quick-action buttons cleanly without requiring hover */
+@media (hover: none), (max-width: 991px) {
+  .list-product-btn { bottom: 10px; }
+  .list-product-btn .box-icon { opacity: 0.94; visibility: visible; transform: none; }
+  .box-icon .tooltip { display: none; }
+}
+
+/* Ultra-wide screens (>= 1600px) */
+@media (min-width: 1600px) {
+  .tf-slideshow { max-width: 1920px; margin: 0 auto; }
+}
+
 /* 1. Small Laptops & Landscape Tablets (<= 1199px) */
 @media (max-width: 1199px) {
   :root { --pad-x: 28px; }
@@ -583,6 +595,7 @@ body.has-sticky-atc .wa-float { bottom: calc(152px + env(safe-area-inset-bottom,
 @media (max-width: 991px) {
   :root { --pad-x: 20px; }
   .header-top, .header-default .header-top { grid-template-columns: 1fr auto 1fr; height: 64px; padding: 0 var(--pad-x); border-bottom: 1px solid var(--line); }
+  .logo img.brand-logo { height: 38px; max-width: 175px; }
   .header-bottom, .header-default .inline-nav { display: none !important; }
   .mobile-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; background: none; padding: 0; color: var(--main); }
   .header-default .header-top .left .logo { display: none; }
@@ -687,6 +700,7 @@ body.has-sticky-atc .wa-float { bottom: calc(152px + env(safe-area-inset-bottom,
 @media (max-width: 380px) {
   :root { --pad-x: 12px; }
   .header-top, .header-default .header-top { gap: 6px; }
+  .logo img.brand-logo { height: 32px; max-width: 145px; }
   .logo b { font-size: 18.5px !important; }
   .logo small { font-size: 7.5px !important; letter-spacing: .16em; }
   .nav-icon { gap: 11px; }
