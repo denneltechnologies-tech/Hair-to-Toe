@@ -18,7 +18,12 @@ use Illuminate\Support\Facades\Route;
 | Curves & Tees Customer Web Storefront
 |--------------------------------------------------------------------------
 */
-Route::get('/', [StorefrontController::class, 'index'])->name('store.index');
+Route::get('/', function (\Illuminate\Http\Request $request) {
+    if (str_starts_with($request->getHost(), 'admin')) {
+        return redirect()->route('admin.login');
+    }
+    return app(StorefrontController::class)->index($request);
+})->name('store.index');
 Route::get('/shop', [StorefrontController::class, 'shop'])->name('store.shop');
 Route::get('/product/{product}', [StorefrontController::class, 'show'])->name('store.product');
 Route::get('/cart', [StorefrontController::class, 'cartView'])->name('store.cart');
